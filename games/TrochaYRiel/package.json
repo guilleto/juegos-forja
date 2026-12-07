@@ -1,0 +1,10 @@
+{
+  "name": "trocha-y-riel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Economía y redes en los Andes (1850-1930): dos eras (río y riel), industrias con niveles, mercados de carbón y metal, ventas con aguardiente, préstamos y puntos al cierre de cada era.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

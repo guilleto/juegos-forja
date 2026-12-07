@@ -1,0 +1,10 @@
+{
+  "name": "brasa-de-onix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cooperativo muy retador: llevad la Brasa de Ónix hasta la Forja Primera antes de que se apague la Esperanza.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

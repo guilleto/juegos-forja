@@ -1,0 +1,10 @@
+{
+  "name": "carrera",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ejemplo mínimo del Motor Forja: carrera de dados sobre un anillo con tienda, 2 a 4 jugadores (hot-seat o LAN).",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

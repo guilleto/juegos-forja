@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía · Carrera del Anillo</title><style>
+:root{color-scheme:light dark;--bg:#f6f1e6;--card:#fffdf7;--ink:#241d14;--line:#d9cdb4;--acc:#a0481f}
+@media(prefers-color-scheme:dark){:root{--bg:#15120e;--card:#201b15;--ink:#ece4d4;--line:#43392b;--acc:#f0a060}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:12px}
+h1{color:var(--acc);margin:.4em 0}nav{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:1}
+input,button{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}input{flex:1;min-width:0}.bar{display:flex;gap:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 12px}summary{cursor:pointer;font-weight:700;padding:11px 0;color:var(--acc)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:6px}
+.sw{display:inline-block;width:10px;height:10px;margin-right:4px}.tip{border-left:4px solid var(--acc);padding-left:10px}.fac{padding-left:10px;margin:10px 0}.sub{opacity:.75}.diag{display:none}
+@media print{nav{display:none}details{border:0;break-inside:auto}}
+</style></head><body><main><h1>Carrera del Anillo</h1><p class="sub">Guía de jugador. Toca un tema para abrirlo o busca una palabra.</p>
+<nav><div class="bar"><input id="q" type="search" placeholder="Buscar: bastión, quemar, puntos…" aria-label="Buscar en la guía"><button id="all">Abrir todo</button></div></nav>
+<details open><summary>Objetivo</summary><p>Ser el primero en dar <b>2 vueltas</b> al anillo de 16 casillas. De 2 a 4 jugadores. Empiezas con 3 monedas.</p></details>
+<details><summary>Tu turno</summary><ol><li>Tira el dado y avanza.</li><li>Si tienes 1 moneda puedes pagarla para <b>repetir</b> el dado.</li><li>Aplica la casilla: <b>monedas</b> (+2), <b>trampa</b> (retrocedes 2), <b>tienda</b> (compras).</li></ol></details>
+<details><summary>Tienda</summary><div class="tw"><table><thead><tr><th>Objeto</th><th>Coste</th><th>Efecto</th></tr></thead><tbody><tr><td>Botas veloces</td><td>3</td><td>+1 a cada avance.</td></tr><tr><td>Dado extra</td><td>5</td><td>Tiras 2 dados y avanzas con el mayor.</td></tr><tr><td>Escudo</td><td>2</td><td>Ignora la próxima trampa (un uso).</td></tr></tbody></table></div></details>
+<details><summary>Recomendaciones</summary><ul><li>Las <b>Botas</b> al principio rinden toda la carrera.</li><li>Compra el <b>Escudo</b> si ya tienes monedas de sobra (se gasta al primer uso).</li><li>Repite solo tiradas bajas o que caigan en trampa.</li></ul></details>
+<p id="none" hidden>Sin resultados.</p></main><script>
+const d=[...document.querySelectorAll('details')],n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+q.oninput=()=>{const t=n(q.value.trim());let k=0;d.forEach((e,i)=>{const ok=!t||n(e.textContent).includes(t);e.hidden=!ok;e.open=t?ok:!i;k+=ok});none.hidden=!!k};
+all.onclick=()=>{const o=d.some(e=>!e.open);d.forEach(e=>e.open=o);all.textContent=o?'Cerrar todo':'Abrir todo'};
+onbeforeprint=()=>d.forEach(e=>e.open=true);
+</script></body></html>

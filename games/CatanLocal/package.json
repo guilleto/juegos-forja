@@ -1,0 +1,10 @@
+{
+  "name": "colonos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isla de Colonos: juego de mesa de comercio y construcción en una isla de hexágonos, para 3 a 6 jugadores (mismo equipo, red LAN o mesa compartida con móviles).",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "hacienda-ceiba",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Misterio de deducción en una hacienda cafetera (1932): sospechosos, armas y salas, con cartas privadas en el móvil.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

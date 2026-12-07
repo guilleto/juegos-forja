@@ -1,0 +1,10 @@
+{
+  "name": "archipielago",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Archipiélago de los Dioses Subasta de ofrendas a cinco dioses, islas, flotas y Metrópolis. Oro privado.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

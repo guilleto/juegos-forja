@@ -1,0 +1,10 @@
+{
+  "name": "trono",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego de mesa de fantasía 3D por turnos (hot-seat o en red LAN) para 2 a 6 jugadores",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

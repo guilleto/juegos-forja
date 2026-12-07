@@ -1,0 +1,21 @@
+- `music.mp3` — "Pier Walk Montage" by etno3esmuc, CC0, https://freesound.org/people/etno3esmuc/sounds/797990/
+- `dice.mp3` — "Dice Rolling on Table" by Flem0527, CC0, https://freesound.org/people/Flem0527/sounds/629982/
+- `card.mp3` — "flipCard.wav" by Splashdust, CC0, https://freesound.org/people/Splashdust/sounds/84322/
+- `coin.mp3` — "Shiny Coin Pickup" by plasterbrain, CC0, https://freesound.org/people/plasterbrain/sounds/608431/
+- `win.mp3` — "Success Fanfare Trumpets.mp3" by FunWithSound, CC0, https://freesound.org/people/FunWithSound/sounds/456966/
+- `thunk.mp3` — "Wooden Thud (Mono)" by Breviceps, CC0, https://freesound.org/people/Breviceps/sounds/449955/
+- `err.mp3` — "Multimedia SFX - Error 01.wav" by 8bitmyketison, CC0, https://freesound.org/people/8bitmyketison/sounds/699923/
+- `step.mp3` — "Footstep_Wood_Heel_2.wav" by GiocoSound, CC0, https://freesound.org/people/GiocoSound/sounds/421149/
+- `lose.mp3` — "Lose_C_08" by cabled_mess, CC0, https://freesound.org/people/cabled_mess/sounds/350980/
+- `award.mp3` — "Level Up" by qubodup, CC0, https://freesound.org/people/qubodup/sounds/442943/
+- `fanfare.mp3` — "Fanfare 2 - Rpg" by colorsCrimsonTears, CC0, https://freesound.org/people/colorsCrimsonTears/sounds/580310/
+- `heal.mp3` — "Heal - Rpg" by colorsCrimsonTears, CC0, https://freesound.org/people/colorsCrimsonTears/sounds/562292/
+- `hit.mp3` — "Hit Impact Sword 3" by CogFireStudios, CC0, https://freesound.org/people/CogFireStudios/sounds/547042/
+- `roar.mp3` — "Monster Short Roar.wav" by ecfike, CC0, https://freesound.org/people/ecfike/sounds/132874/
+- `spell.mp3` — "Magic Spell" by qubodup, CC0, https://freesound.org/people/qubodup/sounds/442774/
+- `whoosh.mp3` — "whoosh 24" by qubodup, CC0, https://freesound.org/people/qubodup/sounds/60011/
+- `build.mp3` — "Wood - Steel on Wood 1" by ldezem, CC0, https://freesound.org/people/ldezem/sounds/386226/
+- `cannon.mp3` — "Retro, Pirate Cannon Shot" by LilMati, CC0, https://freesound.org/people/LilMati/sounds/515801/
+- `hurt.mp3` — "Hit 4" by NearTheAtmoshphere, CC0, https://freesound.org/people/NearTheAtmoshphere/sounds/676464/
+- `conquer.mp3` — "inception-sound.wav" by mikobuntu, CC0, https://freesound.org/people/mikobuntu/sounds/255107/
+- `bell.mp3` — "bell ding 1.wav" by 5ro4, CC0, https://freesound.org/people/5ro4/sounds/611113/

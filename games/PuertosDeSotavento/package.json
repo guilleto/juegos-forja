@@ -1,0 +1,10 @@
+{
+  "name": "puertos-de-sotavento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Selección secreta de oficios y construcción de puertos en el Caribe de 1690 (2 a 7 jugadores, bots, mesa/LAN/hotseat).",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

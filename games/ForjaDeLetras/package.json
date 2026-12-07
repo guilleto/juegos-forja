@@ -1,0 +1,10 @@
+{
+  "name": "forja-letras",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego de palabras cruzadas en español, 2 a 4 jugadores (hot-seat, LAN, mesa compartida y bots). Diccionario incluido, sin internet.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

@@ -1,0 +1,11 @@
+- `music.mp3` — "Rain outside the window.wav" by Elanor1995, CC0, https://freesound.org/people/Elanor1995/sounds/688860/
+- `dice.mp3` — "Dice Rolling on Table" by Flem0527, CC0, https://freesound.org/people/Flem0527/sounds/629982/
+- `card.mp3` — "flipCard.wav" by Splashdust, CC0, https://freesound.org/people/Splashdust/sounds/84322/
+- `coin.mp3` — "Shiny Coin Pickup" by plasterbrain, CC0, https://freesound.org/people/plasterbrain/sounds/608431/
+- `win.mp3` — "Success Fanfare Trumpets.mp3" by FunWithSound, CC0, https://freesound.org/people/FunWithSound/sounds/456966/
+- `thunk.mp3` — "Wooden Thud (Mono)" by Breviceps, CC0, https://freesound.org/people/Breviceps/sounds/449955/
+- `err.mp3` — "Multimedia SFX - Error 01.wav" by 8bitmyketison, CC0, https://freesound.org/people/8bitmyketison/sounds/699923/
+- `step.mp3` — "Footstep_Wood_Heel_2.wav" by GiocoSound, CC0, https://freesound.org/people/GiocoSound/sounds/421149/
+- `open.mp3` — "dorm door opening.wav" by pagancow, CC0, https://freesound.org/people/pagancow/sounds/15419/
+- `conquer.mp3` — "inception-sound.wav" by mikobuntu, CC0, https://freesound.org/people/mikobuntu/sounds/255107/
+- `hurt.mp3` — "Hit 4" by NearTheAtmoshphere, CC0, https://freesound.org/people/NearTheAtmoshphere/sounds/676464/

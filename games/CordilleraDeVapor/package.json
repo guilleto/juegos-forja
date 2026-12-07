@@ -1,0 +1,10 @@
+{
+  "name": "cordillera-de-vapor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Selección de acciones, territorio y combate con fuerza oculta en un valle andino de vapor (2–5 jugadores).",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}
