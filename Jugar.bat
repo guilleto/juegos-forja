@@ -8,7 +8,14 @@ cls
 echo ===== Juegos de mesa Forja =====
 echo.
 set n=0
-for /d %%d in (games\*) do (set /a n+=1& set "g!n!=%%~nxd"& echo   !n!. %%~nxd)
+rem Solo carpetas con juego instalado. El nombre visible sale de nombre.txt (UTF-8).
+for /d %%d in (games\*) do if exist "%%d\jugar.bat" (
+  set /a n+=1
+  set "g!n!=%%~nxd"
+  set "nom=%%~nxd"
+  if exist "%%d\nombre.txt" set /p nom=<"%%d\nombre.txt"
+  echo   !n!. !nom!
+)
 echo   0. Salir
 echo.
 set "c=" & set /p c=Numero del juego: 

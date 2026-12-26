@@ -5,6 +5,8 @@ Juegos de mesa 3D (hot-seat + LAN). Se juegan en el navegador; un mini servidor 
 ## Instalar (Windows, sin nada previo)
 Descarga **JuegosForja-Setup.exe** desde [Releases](../../releases/latest) y ejecútalo. Trae Node.js incluido, crea un acceso directo "Juegos Forja" en el escritorio. (Windows puede avisar "editor desconocido": Más información → Ejecutar de todos modos.)
 
+El instalador deja elegir qué juegos instalar (vienen todos marcados). Para agregar otro después, ejecútalo de nuevo y márcalo; desmarcar un juego no lo borra.
+
 Alternativa sin instalar: descarga `JuegosForja.zip`, descomprime y abre `Jugar.bat`.
 
 ## Desde el código
