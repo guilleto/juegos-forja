@@ -452,6 +452,7 @@ async function moveRobber(p) {
 }
 async function doRoll(p) {
   const d1 = RNG.die(6), d2 = RNG.die(6), n = d1 + d2, d3 = G.ck ? RNG.die(6) : 0; G.dice = [d1, d2]; G.rolled = true; G.sub = 'main';
+  (G.rolls || (G.rolls = {}))[n] = (G.rolls[n] || 0) + 1;   // historial para las estadísticas de tiradas
   const ev = G.ck ? CKD.EVENT[d3 - 1] : null; if (G.ck) G.ck.ev = ev;
   log(`${nm(p)} sacó ${n} (${d1} + ${d2})${ev ? ' · evento: ' + (ev === 'ship' ? 'barco bárbaro' : CKD.TRACKS[ev].n) : ''}.`, p);
   await H.roll(d1, d2, p, d3);

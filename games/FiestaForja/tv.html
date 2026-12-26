@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiesta Forja · TV</title>
+<link rel="stylesheet" href="/comun.css">
+<style>
+html{font-size:min(2.35vh,1.32vw)}
+html,body{height:100%;overflow:hidden}
+#app{height:100vh;display:flex;flex-direction:column;padding:.7rem 1rem;gap:.6rem}
+#head{display:flex;align-items:center;gap:1rem;color:#fff;flex:none;min-height:3.4rem}
+#head h1{font-size:2.1rem;white-space:nowrap}
+#head .sp{flex:1}
+#head .sub{font-size:1.1rem;opacity:.9;font-weight:700}
+#head .who{font-size:1.45rem}
+#clock{font-size:2.6rem;font-weight:900;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.3);border-radius:.8rem;padding:0 .9rem;min-width:6rem;text-align:center}
+#clock.low{background:#ff3b52}
+#stage{flex:1;min-height:0;display:flex;gap:.8rem;position:relative}
+#foot{flex:none;display:flex;gap:.5rem;align-items:center}
+#foot .sc{flex:1;display:flex;gap:.45rem;min-width:0}
+#foot .sc div{flex:1;min-width:0;color:#fff;font-weight:800;border-radius:.7rem;padding:.35rem .35rem .2rem;display:flex;flex-direction:column;align-items:center;line-height:1.1;white-space:nowrap;overflow:hidden;font-size:.82rem;box-shadow:0 .2rem .5rem rgba(0,0,0,.25)}
+#foot .sc span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#foot .sc b{font-size:1.25rem}
+#foot button{font-size:.85rem;padding:.45em .7em;white-space:nowrap}
+.col{display:flex;flex-direction:column;gap:.6rem;min-height:0}
+.mid{margin:auto;text-align:center}
+.fill{flex:1;min-width:0;min-height:0}
+.muted{color:#6c5c94}
+.emo{font-size:6rem;line-height:1.15}
+.title{font-size:3rem;font-weight:900;line-height:1.1}
+.sub2{font-size:1.6rem}
+.chip{display:inline-flex;align-items:center;gap:.25rem;background:#f1eaff;border-radius:99em;padding:.12em .6em;font-weight:700;font-size:.95rem;box-shadow:none;max-width:100%;white-space:nowrap;overflow:hidden}
+.chip.off{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;align-content:flex-start}
+.tgrid.many .tname{font-size:.9rem;white-space:nowrap;padding:.2rem .4rem}
+.tgrid.many .chip{font-size:.85rem}
+.tname{font-size:1.1rem;color:#fff;border-radius:.7rem;padding:.25rem .5rem;display:flex;justify-content:space-between;gap:.3rem;width:100%;box-shadow:none}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+select,input[type=text]{width:auto}
+.modal{position:fixed;inset:0;background:rgba(25,5,55,.72);display:flex;align-items:center;justify-content:center;z-index:30}
+.modal .card{max-width:92vw;max-height:94vh;overflow:auto;min-width:30rem}
+#toast{position:fixed;left:50%;top:1rem;transform:translate(-50%,-300%);background:#2a1650;color:#fff;padding:.6rem 1.2rem;border-radius:.8rem;z-index:40;transition:transform .25s;font-weight:700}
+#toast.on{transform:translate(-50%,0)}
+#net{display:none;position:fixed;bottom:4rem;left:50%;transform:translateX(-50%);background:#ff3b52;color:#fff;border-radius:.6rem;padding:.4rem 1rem;font-weight:800;z-index:35}
+#pause{display:none;position:absolute;inset:0;background:rgba(30,8,60,.92);color:#fff;z-index:10;border-radius:1.2rem;align-items:center;justify-content:center;font-size:3rem;font-weight:900;text-align:center}
+.how{font-size:1.75rem;text-align:left;margin:1rem auto;max-width:44rem}
+.how li{margin:.5rem 0 .5rem 1.6rem}
+.bar{display:flex;align-items:center;gap:.8rem;margin:.45rem 0;font-weight:800;font-size:1.5rem}
+.bar .n{width:17rem;text-align:left;white-space:nowrap;overflow:hidden}
+.bar .track{flex:1;background:#eee6ff;border-radius:99em;overflow:hidden;height:2rem}
+.bar .f{height:100%;border-radius:99em;animation:grow 1s cubic-bezier(.2,.8,.3,1) both}
+@keyframes grow{from{width:0}}
+.bar .v{width:10rem;text-align:right}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.opt{color:#fff;border-radius:1rem;padding:1.1rem 1.2rem;font-size:2rem;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:opacity .3s,transform .3s}
+.q{font-size:2.6rem;font-weight:900;text-align:center;line-height:1.2}
+.clue{font-size:1.9rem;padding:.4rem 0;border-bottom:2px solid #eee6ff}
+.clue:last-child{font-weight:900;border:0}
+.tbox{color:#fff;border-radius:.8rem;padding:.45rem .8rem;font-weight:800;font-size:1.2rem}
+.prog{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1rem}
+.prog div{border-radius:.9rem;padding:.4rem .8rem;color:#fff;font-weight:800;font-size:1.25rem;opacity:.5}
+.prog div.done{opacity:1}
+.steps{display:grid;gap:.6rem;flex:1;min-height:0;width:100%}
+.step{background:#fff;border-radius:1rem;padding:.5rem;display:flex;flex-direction:column;min-height:0;min-width:0;text-align:center;box-shadow:0 .4rem 1rem rgba(30,5,70,.3)}
+.step .by{font-weight:700;color:#6c5c94;font-size:1rem}
+.step .txt{flex:1;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;line-height:1.15;overflow:hidden;word-break:break-word}
+.step .pic{flex:1;min-height:0;position:relative}
+.step .pic canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:none;aspect-ratio:auto}
+.votes{display:grid;gap:.5rem;grid-auto-rows:1fr;flex:1;min-height:0;width:100%}
+.vote{background:#fff;border-radius:.9rem;padding:.3rem .6rem;display:flex;gap:.6rem;align-items:center;min-height:0;overflow:hidden;border-left:.6rem solid}
+.vote canvas{height:100%;max-height:6.5rem;width:auto;aspect-ratio:4/3;border:1px solid #ddd;flex:none}
+.vote b{font-size:1.1rem;line-height:1.15;display:block}
+.board{flex:1;min-width:0;min-height:0;position:relative}
+.board canvas{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;background:none;aspect-ratio:auto;filter:drop-shadow(0 .5rem 1.2rem rgba(30,5,70,.35))}
+.blanks{font-size:2.2rem;font-weight:900;letter-spacing:.12em;word-spacing:.6em;line-height:1.3}
+.feed div{font-size:1.25rem;padding:.2rem 0;border-bottom:1px solid #eee6ff;word-break:break-word}
+.feed div.ok{color:#149a5c;font-weight:900}
+.four{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:.7rem}
+.four div{background:#f1eaff;border-radius:1.2rem;display:flex;align-items:center;justify-content:center;font-size:9rem;line-height:1;overflow:hidden}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:1rem;height:50vh;margin-top:1.4rem}
+.podium>div{width:13rem;border-radius:1rem 1rem 0 0;color:#fff;font-weight:900;text-align:center;display:flex;flex-direction:column;padding:.6rem;animation:rise .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{transform:translateY(100%);opacity:0}}
+.qr{width:21rem;flex:none;text-align:center;align-items:center}
+.qr svg{width:100%;height:auto;max-height:18rem;display:block}
+.url{font-size:1.4rem;font-weight:900;word-break:break-all;color:#5a1fb0}
+.tgrid{flex:1;min-height:0;display:grid;gap:.5rem}
+.tcol{background:#fff;border-radius:1rem;padding:.45rem;overflow:auto;min-height:0}
+.gbtn{font-size:1.05rem;flex:1;min-width:8rem}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="head"></div>
+  <div id="stage"></div>
+  <div id="foot"></div>
+</div>
+<div id="toast"></div>
+<div id="net">Sin conexión con el servidor. ¿Sigue abierta la ventana negra?</div>
+<script src="/qr.js"></script>
+<script src="/comun.js"></script>
+<script>
+'use strict';
+var h = FF.h;
+var $ = function (id) { return document.getElementById(id); };
+var HOST = '__HOST_TOKEN__';
+var S = null, modalKind = null, stageKey = '', animKey = '', live = { key: null, strokes: [] }, liveCanvas = null;
+var opt = { slow: FF.store.get('ff_slow') === '1', rounds: 1, level: 'mixto', typing: false };
+var muted = FF.store.get('ff_mute') === '1';
+var WHO = { todos: 'Responde TODOS', equipo: 'Responde tu equipo', mira: 'Solo mira' };
+
+/* ---------- Sonido (opcional) ---------- */
+function beep(notes, dur) { if (!muted) FF.beep(notes, dur); }
+var countdown = FF.countdown();
+// pantallas de solo mirar: ahí el reloj avanza solo y no hace tic
+var CALM = ['r', 'result', 'verdict', 'reveal', 'end', 'podium'];
+
+var toastT;
+function toast(m) { var t = $('toast'); t.textContent = m; t.className = 'on'; clearTimeout(toastT); toastT = setTimeout(function () { t.className = ''; }, 3000); }
+function host(data) {
+  return FF.post('/api/host', data, { 'x-host-token': HOST }).catch(function (e) { toast(e.status ? e.message : 'Sin conexión con el servidor'); });
+}
+function team(i) { return S.teams[i] || { name: '?', color: '#888', icon: '', score: 0 }; }
+function btn(label, data, cls, id) { return h('button', { class: cls || '', id: id, onclick: function () { if (typeof data === 'function') data(); else host(data); } }, label); }
+
+/* ---------- Ventanas ---------- */
+var RULES = [
+  ['robar', '⚔️ Robar puntos', 'Cada equipo hace un reto; si lo logra, le roba 250 puntos a otro. En la noche completa sale por sorpresa entre juegos.'],
+  ['venganza', '⚔️ La venganza', 'El último lugar reta al primero por 500 puntos. También sale por sorpresa.'],
+  ['doble', '🎲 Doble o nada', 'En Sabelotodo: si acierta vale doble; si falla, −50. Tres veces por celular.'],
+  ['comodines', '🃏 Comodines', 'Cada equipo tiene uno de cada uno por noche: 50/50, +20 s, pista extra y un escudo que salva la mitad en un robo.'],
+];
+var CARD_ICONS = [['cincuenta', '50/50'], ['tiempo', '⏱️'], ['pista', '💡'], ['escudo', '🛡️']];
+function closeModal() { modalKind = null; var m = $('modal'); if (m) m.remove(); }
+function openModal(kind) { modalKind = kind; drawModal(); }
+function drawModal() {
+  var old = $('modal'), scroll = old ? old.firstChild.scrollTop : 0; if (old) old.remove();
+  if (!modalKind) return;
+  var body = h('div', { class: 'card' });
+  if (modalKind === 'scores') {
+    body.appendChild(h('h2', null, 'Ajustar puntos'));
+    S.teams.forEach(function (t) {
+      body.appendChild(h('div', { class: 'row', style: 'margin-top:.4rem' }, h('div', { class: 'tbox', style: 'background:' + t.color + ';flex:1' }, t.icon + ' ' + t.name + ': ' + t.score),
+        btn('−50', { type: 'score', team: t.i, delta: -50 }), btn('+50', { type: 'score', team: t.i, delta: 50 })));
+    });
+    body.appendChild(h('div', { class: 'row', style: 'margin-top:.8rem' }, btn('Poner todo en cero', function () { confirmBox('¿Poner todos los puntajes en cero?', { type: 'resetScores' }); }, 'warn')));
+  } else if (modalKind === 'rules') {
+    body.appendChild(h('h2', null, '✨ Reglas especiales'));
+    RULES.forEach(function (r) {
+      var c = h('input', { type: 'checkbox', id: 'rule-' + r[0], style: 'width:1.6rem;height:1.6rem;flex:none', onchange: function () { host({ type: 'rule', rule: r[0], on: c.checked }); } });
+      c.checked = S.rules[r[0]];
+      body.appendChild(h('label', { class: 'row', style: 'margin-top:.8rem;flex-wrap:nowrap;max-width:42rem;cursor:pointer' }, c, h('span', null, h('b', { style: 'font-size:1.25rem' }, r[1]), h('div', { class: 'muted' }, r[2]))));
+    });
+  } else if (modalKind === 'players') {
+    body.appendChild(h('h2', null, 'Jugadores (' + S.players.length + ')'));
+    (S.devices || []).forEach(function (d) {
+      var t = team(d.team);
+      body.appendChild(h('div', { class: 'row', style: 'margin-top:.4rem' }, h('div', { class: 'tbox', style: 'background:' + t.color + ';flex:1;font-size:1rem' }, '🔄 Celular de ' + t.name + (d.on ? '' : ' (desconectado)')),
+        btn('➕ Persona', function () { var n = window.prompt('Nombre de la persona que comparte ese celular'); if (n) host({ type: 'addMember', id: d.id, name: n }); }, ''),
+        btn('Quitar celular', function () { confirmBox('¿Quitar el celular de ' + t.name + ' y sus personas?', { type: 'kickDevice', id: d.id }, 'players'); }, 'warn')));
+    });
+    S.players.forEach(function (p) {
+      var sel = h('select', { onchange: function () { host({ type: 'move', id: p.id, team: Number(sel.value) }); } }, S.teams.map(function (t) { return h('option', { value: t.i }, t.name); }));
+      sel.value = String(p.team);
+      body.appendChild(h('div', { class: 'row', style: 'margin-top:.3rem' }, h('span', { style: 'flex:1;font-weight:700' }, (p.dev ? '🔄 ' : '') + p.emoji + ' ' + p.name + (p.on ? '' : ' (desconectado)')), sel,
+        btn('Sacar', function () { confirmBox('¿Sacar a ' + p.name + '?', { type: 'kick', id: p.id }, 'players'); }, 'warn')));
+    });
+    if (!S.players.length) body.appendChild(h('p', { class: 'muted' }, 'Todavía no ha entrado nadie.'));
+  } else {
+    body.appendChild(h('h2', null, modalKind.text));
+    body.appendChild(h('div', { class: 'row', style: 'margin-top:1rem' }, btn('Sí', function () { var k = modalKind; closeModal(); host(k.data); if (k.back) openModal(k.back); }, 'warn', 'yes'), btn('No', function () { var k = modalKind; closeModal(); if (k.back) openModal(k.back); })));
+  }
+  if (typeof modalKind === 'string') body.appendChild(h('div', { class: 'row', style: 'margin-top:.8rem' }, btn('Cerrar', closeModal, 'alt')));
+  document.body.appendChild(h('div', { class: 'modal', id: 'modal' }, body));
+  body.scrollTop = scroll;
+}
+function confirmBox(text, data, back) { modalKind = { text: text, data: data, back: back }; drawModal(); }
+
+/* ---------- Sala de espera ---------- */
+function lobby(st) {
+  var qrBox = h('div');
+  try { qrBox.innerHTML = Forja.ui.qrSvg(S.url, 300); } catch (e) { qrBox.textContent = S.url; } // SVG generado localmente
+  var ipSel = S.ips.length > 1 ? h('select', { style: 'font-size:.8rem;margin-top:.3rem;max-width:100%', onchange: function () { host({ type: 'ip', ip: ipSel.value }); } },
+    S.ips.map(function (x) { return h('option', { value: x.ip }, x.ip + ' (' + x.name + ')'); })) : null;
+  if (ipSel) ipSel.value = S.ip;
+  var online = S.players.filter(function (p) { return p.on; }).length;
+  st.appendChild(h('div', { class: 'card col qr' }, h('b', { style: 'font-size:1.2rem' }, '1. Mismo WiFi  2. Escanea'), qrBox, h('div', { class: 'url', id: 'url' }, S.url), ipSel,
+    h('div', { style: 'font-size:1.6rem;font-weight:900' }, online + ' conectados'),
+    S.ips.length ? null : h('div', { style: 'color:#c00;font-weight:700' }, 'Sin red WiFi')));
+
+  var cols = S.teams.map(function (t) {
+    var ps = S.players.filter(function (p) { return p.team === t.i; });
+    return h('div', { class: 'tcol' },
+      h('button', { class: 'tname', style: 'background:' + t.color, title: 'Cambiar nombre', onclick: function () {
+        var n = window.prompt('Nombre del equipo', t.name); if (n) host({ type: 'rename', team: t.i, name: n });
+      } }, h('span', { style: 'overflow:hidden;text-overflow:ellipsis' }, t.icon + ' ' + (S.teams.length > 4 ? t.name.replace(/^(Los|Las) /, '') : t.name)), h('span', { style: 'flex:none' }, t.score + ' ✏️')),
+      h('div', { class: 'chips', style: 'margin-top:.35rem' }, ps.map(function (p) { return h('button', { class: 'chip' + (p.on ? '' : ' off'), onclick: function () { openModal('players'); } }, (p.dev ? '🔄 ' : '') + p.emoji + ' ' + p.name); })));
+  });
+  var nSel = h('select', { id: 'nteams', onchange: function () { host({ type: 'teams', n: Number(nSel.value) }); } }, [2, 3, 4, 5].map(function (n) { return h('option', { value: n }, n + ' equipos'); }));
+  nSel.value = String(S.teams.length);
+  var slow = h('input', { type: 'checkbox', id: 'slow', style: 'width:1.2rem;height:1.2rem', onchange: function () { opt.slow = slow.checked; FF.store.set('ff_slow', slow.checked ? '1' : '0'); } });
+  slow.checked = opt.slow;
+  var rounds = h('select', { onchange: function () { opt.rounds = Number(rounds.value); } }, [1, 2, 3].map(function (n) { return h('option', { value: n }, n + (n > 1 ? ' rondas' : ' ronda')); }));
+  rounds.value = String(opt.rounds);
+  var level = h('select', { onchange: function () { opt.level = level.value; } }, [['mixto', 'Palabras mixtas'], ['facil', 'Palabras fáciles'], ['medio', 'Palabras medias']].map(function (x) { return h('option', { value: x[0] }, x[1]); }));
+  level.value = opt.level;
+
+  var typing = h('input', { type: 'checkbox', id: 'typing', style: 'width:1.1rem;height:1.1rem', onchange: function () { opt.typing = typing.checked; } });
+  typing.checked = opt.typing;
+  var shared = h('input', { type: 'checkbox', id: 'shared', style: 'width:1.2rem;height:1.2rem', onchange: function () { host({ type: 'sharedMode', on: shared.checked }); } });
+  shared.checked = !!S.shared;
+  st.firstChild.appendChild(h('label', { class: 'row', style: 'font-weight:700;margin-top:.5rem;justify-content:center;text-align:left' }, shared, h('span', { style: 'flex:none' }, '🔄 Un celular por equipo')));
+  var secret = h('input', { type: 'checkbox', id: 'misiones', style: 'width:1.2rem;height:1.2rem', onchange: function () { host({ type: 'misOn', on: secret.checked }); } });
+  secret.checked = !!S.misOn;
+  var night = h('div', { class: 'card' },
+    h('div', { class: 'row' }, h('b', { style: 'font-size:1.35rem;flex:1' }, '🌙 Noche completa (avanza sola)'), h('label', { class: 'row', style: 'font-weight:700' }, secret, '🤫 Misiones secretas'), h('label', { class: 'row', style: 'font-weight:700' }, slow, 'Sin prisa')),
+    h('div', { class: 'row', style: 'margin-top:.45rem' },
+      [30, 60, 90].map(function (m) { return h('button', { class: 'pri gbtn', id: 'night' + m, style: 'font-size:1.35rem', onclick: function () { host({ type: 'night', minutes: m, slow: opt.slow }); } }, '▶ ~' + m + ' min'); }),
+      S.night ? btn(S.night.i >= S.night.total ? '🏆 Ver gran final' : '⏯ Continuar (juego ' + (S.night.i + 1) + ' de ' + S.night.total + ')', { type: 'resume' }, 'ok gbtn', 'resume') : null),
+    h('div', { class: 'row', style: 'margin-top:.6rem' }, h('b', { style: 'flex:1' }, 'O escoge un juego'), rounds, level, h('label', { class: 'row', style: 'font-weight:700;font-size:.85rem;gap:.3rem', title: 'Trazo veloz' }, typing, 'Trazo escribiendo')),
+    h('div', { class: 'row', style: 'margin-top:.4rem' },
+      [['telefono', '📞 Teléfono roto'], ['trazo', '🎨 Trazo veloz'], ['sabe', '🧠 Sabelotodo'], ['quien', '🕵️ ¿Quién soy?'], ['mimica', '🎭 Mímica'], ['cuatro', '🖼️ Cuatro imágenes'], ['director', '🎪 El titiritero']].map(function (g) {
+        return h('button', { class: 'alt gbtn', id: 'g-' + g[0], onclick: function () { host({ type: 'start', game: g[0], slow: opt.slow, rounds: opt.rounds, level: opt.level, typing: opt.typing }); } }, g[1]);
+      })));
+  night.appendChild(h('div', { class: 'row', style: 'margin-top:.4rem' }, [['robar', '⚔️ Robar puntos'], ['venganza', '⚔️ La venganza']].map(function (g) {
+    return S.rules[g[0]] ? h('button', { class: 'alt gbtn', id: 'g-' + g[0], onclick: function () { host({ type: 'start', game: g[0], slow: opt.slow }); } }, g[1]) : null;
+  }), btn('✨ Reglas especiales', function () { openModal('rules'); }, 'gbtn', 'rules')));
+  st.appendChild(h('div', { class: 'col fill' },
+    h('div', { class: 'tgrid' + (S.teams.length > 4 ? ' many' : ''), style: 'grid-template-columns:repeat(' + S.teams.length + ',minmax(0,1fr))' }, cols),
+    h('div', { class: 'row' }, nSel, btn('⚖️ Repartir parejo', { type: 'balance' }, '', 'balance'), btn('👥 Jugadores', function () { openModal('players'); }), btn('⭐ Puntos', function () { openModal('scores'); }),
+      btn('🏆 Ver podio', { type: 'podium' }), btn('🧹 Noche nueva', function () { confirmBox('¿Borrar jugadores, puntos y empezar de cero?', { type: 'newNight' }); }),
+      btn('🤫 Repartir misiones', function () { if (S.mis) confirmBox('¿Repartir misiones nuevas? Se borran las actuales.', { type: 'deal' }); else host({ type: 'deal' }); }, '', 'deal'),
+      S.mis ? btn('🕵️ Revisar misiones', { type: 'review' }, '', 'review') : null),
+    night));
+}
+
+/* ---------- Escenarios de juego ---------- */
+function bars(values, label) {
+  var order = S.teams.slice().sort(function (a, b) { return values[b.i] - values[a.i]; });
+  var max = Math.max(1, Math.max.apply(null, S.teams.map(function (t) { return values[t.i]; })));
+  return order.map(function (t) {
+    return h('div', { class: 'bar' }, h('div', { class: 'n' }, t.icon + ' ' + t.name), h('div', { class: 'track' }, h('div', { class: 'f', style: 'width:' + Math.max(0, values[t.i]) / max * 100 + '%;background:' + t.color })), h('div', { class: 'v' }, label(t)));
+  });
+}
+function center() { var el = h('div', { class: 'card mid' }); for (var i = 0; i < arguments.length; i++) if (arguments[i]) el.appendChild(arguments[i]); return el; }
+function t2(cls, text) { return h('div', { class: cls }, text); }
+
+/* Quién aprueba y quién puede robar; botones del anfitrión si el equipo juez no está */
+function judgeInfo(g) {
+  var names = g.thieves.map(function (i) { return team(i).name; }).join(', ');
+  var buttons = [];
+  if (g.hostJudge && g.phase !== 'ready' && g.phase !== 'pick' && g.phase !== 'result') {
+    if (g.reto) buttons = [btn('✅ Lo lograron', { type: 'judge', ok: true }, 'ok', 'judge-yes'), btn('❌ No', { type: 'judge', ok: false }, '', 'judge-no')];
+    else if (g.phase === 'steal') buttons = g.thieves.map(function (i) { return btn('🦝 Robó ' + team(i).name, { type: 'judge', team: i }, '', 'stole' + i); }).concat(btn('Nadie', { type: 'judge', team: null }, '', 'stole-none'));
+    else buttons = [btn('✅ Adivinaron', { type: 'judge', ok: true }, 'ok', 'judge-yes'), g.type !== 'trazo' ? btn('⏭ Pasar', { type: 'judge', ok: false }, '', 'judge-no') : null];
+  }
+  return h('div', { style: 'font-weight:800;margin-top:.5rem;font-size:1.3rem' },
+    h('div', null, '⚖️ Aprueba: ' + (g.hostJudge ? 'el anfitrión' : team(g.judge).name)),
+    names && !g.hostJudge && g.phase !== 'result' ? h('div', null, '🦝 Pueden robar: ' + names) : null,
+    buttons.length ? h('div', { class: 'row', style: 'justify-content:center;margin-top:.4rem' }, buttons) : null);
+}
+var STAGE = {
+  intro: function (st, g) {
+    st.appendChild(center(t2('emo', g.icon), t2('title', g.title), h('ol', { class: 'how' }, g.how.map(function (x) { return h('li', null, x); })), g.secret ? h('div', { class: 'sub2', style: 'font-weight:900;margin-bottom:.4rem' }, '🤫 Cada quien tiene una misión secreta en su celular') : null, h('div', { class: 'sub2 muted' }, 'Alisten sus celulares…')));
+  },
+  end: function (st, g) {
+    var gained = g.gained || [];
+    var el = center(t2('title', '🏁 ' + g.title + ': así va la tabla'), h('div', { style: 'width:58rem;max-width:90vw;margin-top:1rem' }, bars(S.teams.map(function (t) { return t.score; }), function (t) { return (gained[t.i] ? FF.plus(gained[t.i]) + ' · ' : '') + t.score; })));
+    if (g.hits && g.hits.length) el.appendChild(h('div', { class: 'sub2', style: 'margin-top:.7rem' }, 'Frases bien: ' + g.hits.map(function (x) { return team(x.team).name + ' ' + x.ok + ' de ' + x.of; }).join(' · ')));
+    if (g.note) el.appendChild(h('div', { class: 'sub2', style: 'margin-top:.7rem' }, g.note));
+    if (S.rules.comodines) el.appendChild(h('div', { class: 'row', style: 'justify-content:center;margin-top:.7rem' }, h('b', null, 'Comodines:'), S.teams.map(function (t) {
+      return h('div', { class: 'tbox', style: 'font-size:1rem;background:' + t.color }, t.icon + ' ' + (CARD_ICONS.filter(function (c) { return S.cards[t.i][c[0]]; }).map(function (c) { return c[1]; }).join(' ') || 'ninguno'));
+    })));
+    if (g.night) el.appendChild(h('div', { class: 'muted sub2' }, S.night && S.night.extra ? '⚔️ En un momento… ¡una sorpresa!' : g.night.n < g.night.total ? 'En un momento sigue el juego ' + (g.night.n + 1) + ' de ' + g.night.total : 'Ahora viene el gran final…'));
+    st.appendChild(el);
+  },
+  podium: function (st) {
+    var order = S.teams.slice().sort(function (a, b) { return b.score - a.score; });
+    var places = order.map(function (t) { return 1 + order.filter(function (x) { return x.score > t.score; }).length; });
+    var show = [order[1], order[0], order[2], order[3], order[4]].filter(Boolean);
+    var max = Math.max(1, order[0].score);
+    var el = center(t2('title', '🏆 ¡Gran final! 🏆'), h('div', { class: 'podium' }, show.map(function (t, k) {
+      var place = places[order.indexOf(t)];
+      return h('div', { style: 'background:' + t.color + ';height:' + (45 + 55 * t.score / max) + '%;animation-delay:' + k * 0.15 + 's' }, h('div', { style: 'font-size:2.6rem' }, ['🥇', '🥈', '🥉', '🎖️', '🎖️'][place - 1]), h('div', { style: 'font-size:1.3rem' }, t.name), h('div', { style: 'font-size:2rem' }, t.score));
+    })), h('div', { class: 'sub2', style: 'margin-top:.6rem' }, '¡Feliz Navidad!'));
+    el.style.width = '96%';
+    st.appendChild(el);
+  },
+
+  mision: function (st, g) {
+    var tm = team(g.team), r = g.result;
+    st.appendChild(center(t2('emo', '🤫'), h('div', { class: 'tbox', style: 'background:' + tm.color + ';display:inline-block' }, 'Misión ' + (g.ci + 1) + ' de ' + g.total + ' · ' + tm.name),
+      t2('title', g.emoji + ' ' + g.name + ' dice que cumplió:'), h('div', { style: 'font-size:2.4rem;font-weight:900;max-width:52rem;margin:1rem auto;background:#f1eaff;border-radius:1rem;padding:1rem' }, '“' + g.text + '”'),
+      t2('title', !r ? '¿La cumplió?' : r.ok ? '✅ ¡Cumplida! +' + r.pts : '❌ No le creyeron'),
+      t2('sub2 muted', !r ? 'Voten los otros equipos en el celular (' + g.voted + ' de ' + g.voters + ')' : 'Sí ' + r.yes + ' · No ' + r.no)));
+  },
+
+  telefono: function (st, g) {
+    if (g.phase === 'work') {
+      var verb = { write: '✏️ Escojan una frase', draw: '🎨 ¡A dibujar!', describe: '🔍 ¿Qué es ese dibujo?', mixed: '🎨 Dibujen y adivinen' }[g.kind];
+      var done = (g.progress || []).filter(function (x) { return x.done; }).length;
+      st.appendChild(center(t2('title', verb), t2('sub2 muted', 'Paso ' + g.step + ' de ' + g.steps + ' · listos ' + done + ' de ' + g.progress.length),
+        h('div', { class: 'prog', style: 'max-width:65rem' }, g.progress.map(function (x) {
+          var p = S.players.filter(function (q) { return q.id === x.id; })[0]; if (!p) return null;
+          return h('div', { class: x.done ? 'done' : '', style: 'background:' + team(p.team).color }, p.emoji + ' ' + p.name + (x.done ? ' ✔' : p.on ? ' …' : ' 💤'));
+        })),
+        g.alone && g.alone.length ? t2('sub2 muted', g.alone.map(function (i) { return team(i).name; }).join(', ') + ': con una sola persona no dibujan esta vez, pero votan.') : null));
+      return;
+    }
+    var bar = h('div', { class: 'tbox', style: 'background:' + team(g.team).color + ';text-align:center' }, 'Frase ' + (g.ci + 1) + ' de ' + g.chains + ' · ' + team(g.team).name);
+    if (g.phase === 'reveal') {
+      var cell = function (s, by, i) {
+        var body = s.strokes ? h('div', { class: 'pic' }, FF.picture(s.strokes, 640)) : h('div', { class: 'txt' }, '“' + s.text + '”');
+        return h('div', { class: 'step' + (i === g.si ? ' in' : ''), 'data-i': i }, h('div', { class: 'by' }, by), body);
+      };
+      var total = g.len; // dibujos + respuesta + frase original
+      var cols = total <= 3 ? total : total === 4 ? 2 : 3, rows = Math.ceil(total / cols);
+      var cells = [g.original ? cell(g.original, g.original.emoji + ' ' + g.original.name + ': la frase era', g.len - 1)
+        : h('div', { class: 'step' }, h('div', { class: 'by' }, 'La frase original'), h('div', { class: 'txt' }, '❓'))];
+      g.shown.forEach(function (s, i) { cells.push(cell(s, s.emoji + ' ' + s.name + (s.strokes ? ' dibujó' : ' entendió'), i)); });
+      st.appendChild(h('div', { class: 'col fill' }, bar, h('div', { class: 'steps', style: 'grid-template-columns:repeat(' + cols + ',minmax(0,1fr));grid-template-rows:repeat(' + rows + ',minmax(0,1fr))' }, cells)));
+      return;
+    }
+    var r = g.result;
+    var pair = h('div', { class: 'row', style: 'gap:1rem;width:100%;margin-top:.8rem' }, [['La frase era', g.phrase], ['Al final entendieron', g.guess]].map(function (x) {
+      return h('div', { style: 'flex:1;min-width:0;background:#f1eaff;border-radius:1rem;padding:1rem' }, h('div', { class: 'muted sub2' }, x[0]), h('div', { style: 'font-size:2.4rem;font-weight:900;word-break:break-word' }, '“' + x[1] + '”'));
+    }));
+    st.appendChild(h('div', { class: 'col fill' }, bar, center(
+      t2('title', !r ? '¿La tuvo bien?' : r.ok ? '✅ ¡La tuvo bien! +' + r.pts : '❌ No la tuvo'), pair,
+      t2('sub2 muted', !r ? 'Voten Sí o No en el celular (' + g.voted + ' de ' + g.voters + ')' : r.auto === 'exacto' ? 'Respuesta exacta' : r.auto === 'sin' ? 'No alcanzó a escribir' : 'Sí ' + r.yes + ' · No ' + r.no))));
+  },
+
+  trazo: function (st, g) {
+    var tm = team(g.team), who = g.drawer.emoji + ' ' + g.drawer.name;
+    var tag = h('div', { class: 'tbox', style: 'background:' + tm.color }, 'Turno ' + g.n + ' de ' + g.total + ' · ' + tm.name);
+    if (g.phase === 'pick') { st.appendChild(center(t2('emo', '🎨'), t2('title', who + ' está escogiendo'), tag)); return; }
+    liveCanvas = h('canvas', { class: 'draw', id: 'live', width: 1200, height: 900 });
+    FF.paint(liveCanvas, live.strokes);
+    var side = h('div', { class: 'col', style: 'width:22rem;flex:none' }, tag);
+    if (g.phase === 'result') {
+      side.appendChild(h('div', { class: 'card', style: 'text-align:center' }, h('div', { class: 'muted sub2' }, 'Era'), h('div', { class: 'title' }, g.word),
+        h('div', { class: 'sub2' }, g.result ? (g.result.steal ? '🦝 ¡Robo de ' + team(g.result.team).name + '! ' : '🎉 ') + g.result.name + ' +' + g.result.pts : 'Nadie adivinó')));
+    } else {
+      side.appendChild(h('div', { class: 'card', style: 'text-align:center' }, h('b', { class: 'sub2' }, g.phase === 'steal' ? (g.aloud ? '🦝 ¡Roben en voz alta!' : '🦝 ¡Los demás pueden robar!') : who + ' dibuja'),
+        h('div', { class: 'blanks' }, (g.blanks || []).map(function (n) { return new Array(n + 1).join('_'); }).join(' ')), h('div', { class: 'muted' }, (g.blanks || []).join(' + ') + ' letras'),
+        g.aloud ? judgeInfo(g) : null));
+    }
+    side.appendChild(h('div', { class: 'card feed fill', style: 'overflow:hidden' }, g.feed.slice().reverse().map(function (f) { return h('div', { class: f.ok ? 'ok' : '' }, f.emoji + ' ' + f.name + ': ' + f.text); })));
+    st.appendChild(h('div', { class: 'board' }, liveCanvas));
+    st.appendChild(side);
+  },
+
+  sabe: function (st, g) {
+    var colors = ['#e8304f', '#1683e0', '#e08600', '#149a5c'], sh = ['▲', '◆', '●', '■'];
+    var opts = h('div', { class: 'opts' }, g.options.map(function (o, i) {
+      var r = g.phase === 'r';
+      return h('div', { class: 'opt', style: 'background:' + colors[i] + (r && i !== g.right ? ';opacity:.3' : r ? ';transform:scale(1.02)' : '') }, h('span', null, sh[i] + '  ' + o), h('span', null, r ? (i === g.right ? '✅ ' : '') + g.counts[i] : ''));
+    }));
+    st.appendChild(h('div', { class: 'col fill', style: 'justify-content:center' },
+      h('div', { class: 'card' }, h('div', { class: 'muted', style: 'text-align:center' }, 'Pregunta ' + (g.n + 1) + ' de ' + g.total), h('div', { class: 'q' }, g.q)), opts,
+      g.phase === 'r' ? h('div', { class: 'row', style: 'justify-content:center' }, S.teams.map(function (t) { return h('div', { class: 'tbox in', style: 'background:' + t.color }, t.name + ' ' + FF.plus(g.gain[t.i]) + (g.mult[t.i] > 1 ? ' · 🔥 x' + g.mult[t.i] : '')); }))
+        : h('div', { class: 'card sub2', style: 'text-align:center' }, 'Han respondido ' + g.answered + ' de ' + g.of),
+      g.phase === 'q' && g.mult.some(function (m) { return m > 1; }) ? h('div', { class: 'row', style: 'justify-content:center' }, S.teams.filter(function (t) { return g.mult[t.i] > 1; }).map(function (t) { return h('div', { class: 'tbox', style: 'background:' + t.color }, t.name + ' 🔥 x' + g.mult[t.i]); })) : null));
+  },
+
+  quien: function (st, g) {
+    var main = h('div', { class: 'card col fill' }, h('div', { class: 'muted sub2' }, (g.n + 1) + ' de ' + g.total + ' · ' + g.cat + (g.phase === 'clue' ? ' · esta pista vale ' + g.pts : '')),
+      g.phase === 'r' ? h('div', { class: 'title', style: 'color:#149a5c' }, '¡Era ' + g.answer + '!') : h('div', { class: 'title' }, '🕵️ ¿Quién soy?'),
+      h('div', null, g.clues.map(function (c, i) { return h('div', { class: 'clue' + (i === g.clues.length - 1 ? ' in' : '') }, (i + 1) + '. ' + c); })));
+    var side = h('div', { class: 'col', style: 'width:23rem;flex:none' }, S.teams.map(function (t) {
+      var s = g.solved[t.i];
+      return h('div', { class: 'tbox', style: 'background:' + t.color }, t.icon + ' ' + t.name, h('div', { style: 'font-size:1rem' }, s ? '✅ ' + s.name + ' +' + s.pts : g.phase === 'r' ? '—' : (g.used || []).indexOf(t.i) >= 0 ? '❌ intento usado' : '🤔 pensando'));
+    }), g.log && g.log.length ? h('div', { class: 'card feed fill', style: 'overflow:hidden' }, g.log.slice(-5).reverse().map(function (l) { return h('div', null, l.name + ': ' + l.text); })) : null);
+    st.appendChild(main); st.appendChild(side);
+  },
+
+  mimica: function (st, g) {
+    var tit = g.type === 'director';
+    var tm = team(g.team), who = g.actor.emoji + ' ' + g.actor.name;
+    var tag = h('div', { class: 'tbox', style: 'background:' + tm.color + ';display:inline-block;margin:.6rem' }, 'Turno ' + g.n + ' de ' + g.total + ' · ' + tm.name);
+    if (g.phase === 'ready') st.appendChild(center(t2('emo', tit ? '🎪' : '🎭'), t2('title', who + (tit ? ' es el titiritero' : ' va a actuar')), tag, t2('sub2 muted', tit ? 'Sus compañeros se ponen de pie y se dejan mover, con cuidado.' : 'La palabra está en su celular. Toca "Empezar" cuando estés listo.'), judgeInfo(g)));
+    else if (g.phase === 'act') st.appendChild(center(t2('emo pulse', tit ? '🎪' : '🎭'), t2('title', tm.name + ': ¡adivinen en voz alta!'), tag, tit ? t2('title', '🧍 Esta escena usa ' + g.puppets + (g.puppets > 1 ? ' títeres' : ' títere')) : null, t2('title', '✅ ' + g.hits), t2('sub2 muted', tit ? who + ' los mueve sin hablar' : who + ' está actuando'), judgeInfo(g),
+      g.last ? t2('sub2 muted', (g.last.ok ? '✅ ' : '⏭ ') + 'La anterior era “' + g.last.w + '”') : null));
+    else if (g.phase === 'steal') st.appendChild(center(t2('emo pulse', '🦝'), t2('title', '¡Roben en voz alta!'), tag, judgeInfo(g)));
+    else st.appendChild(center(t2('title', tm.name + ': ' + g.got.length + ' adivinadas'), h('div', { class: 'sub2', style: 'margin:1rem;max-width:50rem' }, g.got.join(' · ') || '¡A la próxima!'), g.passed.length ? t2('muted sub2', 'Se pasaron: ' + g.passed.join(' · ')) : null, g.stolen ? t2('sub2', '🦝 ' + team(g.stolen.team).name + ' robó “' + g.stolen.w + '” +100') : null));
+  },
+
+  cuatro: function (st, g) {
+    var r = g.phase === 'r';
+    st.appendChild(h('div', { class: 'card col fill' }, h('div', { class: 'muted sub2', style: 'text-align:center' }, (g.n + 1) + ' de ' + g.total + ' · ¿Qué palabra une las cuatro imágenes?'),
+      h('div', { class: 'four' }, g.e.map(function (x) { return h('div', null, x); })),
+      r ? h('div', { class: 'title', style: 'color:#149a5c;text-align:center' }, '¡Era ' + g.word + '!')
+        : h('div', { style: 'text-align:center' }, h('div', { class: 'blanks', id: 'blanks', style: 'font-size:3rem' }, FF.blanks(g.blanks, g.first)), h('div', { class: 'muted' }, g.blanks.join(' + ') + ' letras' + (g.first ? ' · empieza por ' + g.first.toUpperCase() : '')))));
+    st.appendChild(h('div', { class: 'col', style: 'width:23rem;flex:none' }, S.teams.map(function (t) {
+      var s = g.solved[t.i], n = g.tries[t.i] || 0;
+      return h('div', { class: 'tbox', style: 'background:' + t.color }, t.icon + ' ' + t.name, h('div', { style: 'font-size:1rem' }, s ? '✅ ' + s.name + ' +' + s.pts : r ? '—' : '🤔 pensando' + (n ? ' · ' + n + (n > 1 ? ' intentos' : ' intento') : '')));
+    })));
+  },
+
+};
+
+STAGE.director = STAGE.mimica; // mismo juego, con títeres
+
+/* Robar puntos y La venganza */
+STAGE.robar = STAGE.venganza = function (st, g) {
+  var tm = team(g.team), r = g.result;
+  var name = function (i) { var t = team(i); return h('span', { class: 'tbox', style: 'display:inline-block;background:' + t.color }, t.icon + ' ' + t.name); };
+  var tag = g.pair ? h('div', { class: 'row', style: 'justify-content:center;margin:.6rem' }, name(g.pair[0]), h('b', { class: 'sub2' }, 'retan a'), name(g.pair[1]), h('b', { class: 'sub2' }, 'por ' + g.stake + ' puntos'), g.n > 1 ? h('b', { class: 'sub2' }, '· Desempate') : null)
+    : h('div', { style: 'margin:.6rem' }, name(g.team), h('b', { class: 'sub2' }, ' Turno ' + (g.n + 1) + ' de ' + g.total));
+  var reto = h('div', { class: 'title', style: 'max-width:62rem;margin:.6rem auto;font-size:3.4rem' }, g.reto);
+  if (g.phase === 'ready') st.appendChild(center(t2('emo', '⚔️'), t2('title', 'Les toca a ' + tm.name), tag, reto, t2('sub2 muted', 'Tienen ' + g.s + ' segundos. Toquen "Empezar" en su celular.'),
+    g.pair && S.teams.length === 2 && !g.hostJudge ? t2('sub2 muted', 'Son dos equipos: cada uno juzga al otro.') : null, judgeInfo(g)));
+  else if (g.phase === 'act') st.appendChild(center(t2('emo pulse', '🗣️'), t2('sub2', '¡Ya, ' + tm.name + '!'), reto, tag, judgeInfo(g)));
+  else if (g.phase === 'call') st.appendChild(center(t2('emo', '⏰'), t2('title', '¡Tiempo! ¿Lo lograron?'), t2('sub2 muted', g.reto), tag, judgeInfo(g)));
+  else if (g.phase === 'choose') st.appendChild(center(t2('emo', '✅'), t2('title', '¡Lo lograron!'), t2('sub2', tm.name + ' escogen en su celular a quién robarle 250 puntos'),
+    h('div', { class: 'row', style: 'justify-content:center;margin-top:1rem' }, g.victims.map(function (i) { return h('div', { class: 'tbox', style: 'font-size:1.6rem;background:' + team(i).color }, team(i).icon + ' ' + team(i).name + ': ' + team(i).score); }))));
+  else {
+    var line = r.from !== undefined ? team(g.pair ? g.pair[0] : g.team).name + ' les quitan ' + r.amt + ' puntos a ' + team(r.from).name + (r.blocked ? '. 🛡️ El escudo salvó la mitad' : '')
+      : r.won !== undefined ? team(r.won).name + ' se defendieron. Nadie pierde puntos.' : r.tie ? (r.done ? 'Otra vez empate: todo queda igual.' : 'Empate: ¡va una ronda más!') : g.pair ? 'Ahora les toca a ' + team(g.pair[1]).name : r.ok ? 'No había puntos para robar.' : 'No hay robo.';
+    st.appendChild(center(t2('emo', r.ok ? '✅' : '❌'), t2('title', tm.name + (r.ok ? ' lo lograron' : ' no lo lograron')), tag, t2('title', line)));
+  }
+};
+
+/* ---------- Dibujo de la pantalla ---------- */
+function screenName(g) { return !g ? 'lobby' : (g.phase === 'intro' || g.phase === 'end' || g.phase === 'podium') ? g.phase : g.type; }
+function render() {
+  var g = S.game, name = screenName(g);
+  $('foot').style.display = name === 'lobby' ? 'none' : '';
+  var major = JSON.stringify([name, g && g.id, g && g.phase, g && g.n, g && g.k, g && g.ci, g && g.step]);
+  var key = major + JSON.stringify([g, S.teams, S.players, S.ips, S.ip, S.night, S.paused, S.shared, S.mis, S.misOn, S.rules, S.cards]);
+  if (key !== stageKey) {
+    stageKey = key;
+    var head = $('head'); FF.clear(head);
+    if (!g) head.append(h('h1', null, '🎄 Fiesta Forja'), h('div', { class: 'sp' }), btn(muted ? '🔇' : '🔊', toggleMute));
+    else {
+      head.append(h('h1', null, g.title), h('div', { class: 'sub' }, g.night ? (g.night.extra ? '¡Sorpresa!' : 'Juego ' + g.night.n + ' de ' + g.night.total) : ''), h('div', { class: 'sp' }));
+      if (g.who && g.phase !== 'intro' && g.phase !== 'end') {
+        var label = WHO[g.who];
+        if (g.who === 'equipo' && (g.type === 'trazo' || g.type === 'mimica' || g.type === 'director')) label = g.phase === 'steal' ? 'Responden los demás equipos' : 'Responde ' + team(g.team).name;
+        if (g.who === 'equipo' && g.reto) label = g.phase === 'call' ? 'Decide ' + (g.hostJudge ? 'el anfitrión' : team(g.judge).name) : 'Juega ' + team(g.team).name;
+        head.append(h('span', { class: 'who ' + g.who }, label));
+      }
+      head.append(h('div', { id: 'clock' }));
+    }
+    var st = $('stage'); FF.clear(st); liveCanvas = null;
+    if (name === 'lobby') lobby(st); else STAGE[name](st, g);
+    st.appendChild(h('div', { id: 'pause' }, '⏸️ En pausa'));
+    foot(g);
+    if (major !== animKey) {
+      var was = animKey; animKey = major;
+      Array.prototype.forEach.call(st.children, function (c) { if (c.id !== 'pause') c.classList.add('in'); });
+      if (name === 'podium') { FF.confetti(160); beep([523, 659, 784, 1046, 784, 1046], 0.16); }
+      else if (name === 'end') { FF.confetti(70); beep([523, 659, 784], 0.14); }
+      else if (was) beep([660, 880], 0.09);
+    }
+  }
+  $('pause').style.display = S.paused ? 'flex' : 'none';
+  if (modalKind === 'players' || modalKind === 'scores' || modalKind === 'rules') {
+    var mk = JSON.stringify([modalKind, S.teams, S.players, S.devices, S.rules]);
+    if (mk !== lastModal) { lastModal = mk; drawModal(); }
+  }
+  tick();
+}
+var lastModal = '';
+function toggleMute() { muted = !muted; FF.store.set('ff_mute', muted ? '1' : '0'); stageKey = ''; render(); }
+function foot(g) {
+  var f = $('foot'); FF.clear(f);
+  if (!g) return;
+  f.appendChild(h('div', { class: 'sc' }, S.teams.map(function (t) { return h('div', { style: 'background:' + t.color }, h('span', null, t.icon + ' ' + t.name.replace(/^(Los|Las) /, '')), h('b', null, t.score)); })));
+  if (g.phase === 'podium') { f.appendChild(btn('⬅ Volver a la sala', { type: 'lobby' }, 'pri', 'back')); return; }
+  [btn(S.paused ? '▶ Seguir' : '⏸ Pausa', { type: 'pause' }, '', 'pause-btn'), btn('+20 s', { type: 'addtime' }, '', 'addtime'), btn('⏩ Siguiente', { type: 'advance' }, 'pri', 'advance'), btn('⏭ Saltar', { type: 'skip' }, '', 'skip'),
+    g.night ? btn('Otro juego', { type: 'skipGame' }, '', 'skipgame') : null,
+    btn('⭐', function () { openModal('scores'); }), btn('👥', function () { openModal('players'); }), btn(muted ? '🔇' : '🔊', toggleMute),
+    btn('✖ Salir', function () { confirmBox(g.night ? '¿Salir a la sala? Después puedes continuar la noche.' : '¿Terminar este juego y volver a la sala?', { type: 'lobby' }); }, '', 'exit')].forEach(function (b) { if (b) f.appendChild(b); });
+}
+function tick() {
+  var r = S && FF.remaining(S.timer);
+  countdown(r === undefined ? null : r, !muted && !!(S && S.game && CALM.indexOf(S.game.phase) < 0));
+  var el = $('clock'); if (!el) return;
+  if (r === null || r === undefined) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  var s = Math.ceil(r / 1000);
+  el.textContent = s >= 60 ? Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) : s;
+  el.className = s <= 5 ? 'low' : '';
+}
+setInterval(tick, 200);
+
+function fail(msg) { FF.clear($('stage')); $('stage').appendChild(center(t2('title', '🔒'), t2('sub2', msg))); }
+if (!HOST || HOST.indexOf('__') === 0) {
+  fail('La pantalla principal solo funciona en el computador anfitrión: abre http://localhost:' + location.port + ' allí. Los celulares entran en /j');
+} else {
+  FF.connect('/events?role=tv', {
+    state: function (s) { if (s.notHost) return fail('Solo en el computador anfitrión'); S = s; render(); },
+    canvas: function (c) { live = c; if (liveCanvas) FF.paint(liveCanvas, live.strokes); },
+    aviso: function (m) { toast(m.text); beep([784, 1046], 0.1); },
+    stroke: function (m) {
+      if (m.key !== live.key) return;
+      var last = live.strokes[live.strokes.length - 1];
+      var from = 0;
+      if (last && last.i === m.s.i) { from = Math.max(0, last.p.length - 2); Array.prototype.push.apply(last.p, m.s.p); }
+      else { last = m.s; live.strokes.push(last); }
+      if (liveCanvas) FF.stroke(liveCanvas.getContext('2d'), last, from);
+    },
+  }, function (ok) { $('net').style.display = ok ? 'none' : 'block'; });
+}
+</script>
+</body>
+</html>

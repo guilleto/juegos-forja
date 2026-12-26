@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;900&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+/* alto útil en teléfono: viewport real (dvh, vh de respaldo) menos zonas seguras. --hoja = lo que queda sobre la barra de pestañas (48 px + 8 de aire) */
+:root{--vvh:100vh;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+@supports (height:100dvh){:root{--vvh:100dvh}}
+:root{--hoja:calc(var(--vvh) - 56px - var(--sat) - var(--sab))}
 /* Motor Forja — kit de interfaz (tema base, botones, dock, modal, toasts, cortinas, lobby, pestañas móviles, error). Los juegos lo sobrescriben en su style.css */
 :root{--ink:#f6ead2;--ink2:#cdb995;--gold:#f0c46a;--gold2:#b8872f;--ember:#ff7a3c;--panel:rgba(26,17,14,.84);--panel2:rgba(46,29,22,.92);--line:rgba(240,196,106,.42);--bad:#e8695a;--ok:#86dc92;--fh:'Cinzel','Cinzel Decorative',Georgia,serif;--fd:'Cinzel Decorative','Cinzel',Georgia,serif;--fb:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -208,8 +212,8 @@ body[data-tab=log] #logPanel:not(.hidden){display:flex!important}
 #banner .s{font-size:12.5px}
 #tools{right:6px;top:74px}
 #actions{bottom:56px;max-width:96vw}
-#dock{width:calc(100vw - 12px);left:6px;bottom:56px;transform:none;animation:none;max-height:56vh;overflow:auto;padding:10px 12px}
-#dock .opts{max-height:34vh}
+#dock{width:calc(100vw - 12px);left:6px;bottom:56px;transform:none;animation:none;max-height:calc(var(--hoja) - 8px);overflow:auto;padding:10px 12px}
+#dock .opts{max-height:none}
 #minPill{bottom:60px}
 #netWait{top:118px;width:calc(100vw - 12px);flex-wrap:wrap;justify-content:center}
 #netBadge{bottom:104px}
@@ -221,7 +225,7 @@ body[data-tab=log] #logPanel:not(.hidden){display:flex!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 /* panel de crónica y paneles con clase .tabpanel: en teléfono vertical se muestran como hoja inferior según la pestaña activa */
 @media (max-width:700px){
-  #logPanel,.tabpanel{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:58vh!important;max-height:58vh;z-index:30;display:none!important;overflow:auto;border-radius:16px 16px 0 0}
+  #logPanel,.tabpanel{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:auto!important;max-height:var(--hoja);z-index:30;display:none!important;overflow:auto;border-radius:16px 16px 0 0}
   body[data-tab=log] #logPanel:not(.hidden){display:flex!important}
 }
 @media (max-width:520px){.mbox{min-width:0;width:calc(100vw - 16px);padding:16px 14px}}
@@ -344,10 +348,10 @@ body.nol #leftbar,body.nor #rightbar{display:none!important}
   #leftbar>*:not(.rz),#rightbar>*:not(#decision):not(.rz),#bottombar>*{display:none!important}
   .rz{display:none!important}
   #topbar{padding:4px 8px;min-height:44px;gap:6px}.ttitle{display:none}
-  body[data-tab=players] #leftbar>*:not(.rz){display:flex!important;flex-direction:column;gap:6px;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:58vh!important;z-index:30;overflow:auto;padding:8px;background:var(--frame);border:1px solid var(--trim);border-radius:16px 16px 0 0}
-  body[data-tab=log] #logPanel:not(.hidden),body[data-tab=sheet] #sheet:not(.hidden){display:flex!important;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:58vh!important;z-index:30;border-radius:16px 16px 0 0;overflow:auto}
-  body[data-tab=mine] #bottombar>*{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:48px!important;z-index:30;overflow-x:auto;background:var(--frame);padding:8px;border-radius:16px 16px 0 0}
-  #decision{position:fixed;left:0;right:0;bottom:48px;z-index:35;max-height:46vh;overflow:auto;padding:6px}
+  body[data-tab=players] #leftbar>*:not(.rz){display:flex!important;flex-direction:column;gap:6px;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:auto!important;max-height:var(--hoja)!important;z-index:30;overflow:auto;padding:8px;background:var(--frame);border:1px solid var(--trim);border-radius:16px 16px 0 0}
+  body[data-tab=log] #logPanel:not(.hidden),body[data-tab=sheet] #sheet:not(.hidden){display:flex!important;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:auto!important;max-height:var(--hoja)!important;z-index:30;border-radius:16px 16px 0 0;overflow:auto}
+  body[data-tab=mine] #bottombar>*{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:48px!important;z-index:30;max-height:var(--hoja);overflow:auto;background:var(--frame);padding:8px;border-radius:16px 16px 0 0}
+  #decision{position:fixed;left:0;right:0;bottom:calc(48px + var(--sab));z-index:35;max-height:var(--hoja);overflow:auto;overscroll-behavior:contain;padding:6px}
   #decision #dock{border-radius:14px 14px 0 0}
   #decision.collapsed #dock>*:not(.dh){display:none}
   #decision #dock .dh{cursor:pointer}
@@ -480,6 +484,20 @@ body.ctl .dtray{display:none}
 /* el minimapa reutiliza la clase .pick: anular el hover global (transform/transition de kit.css) que desplaza y escala los <g> SVG */
 .minimap .mmp.pick,.minimap .mmp.pick:hover{transform:none!important;transition:none;filter:none}
 .minimap .mmp.pick:hover .mmh{fill:rgba(255,211,106,.45)}.minimap .mmp.pick:hover circle{stroke-width:.22}
+/* teléfono: hojas, decisiones, modales y cajones miden contra el viewport real; solo hay scroll si el contenido no cabe */
+@media (max-width:899px){
+  #decision #dock{max-height:none;overflow:visible}
+  #modal .mbox{max-height:calc(var(--vvh) - 16px - var(--sat) - var(--sab))}
+  .drawer{max-height:calc(var(--hoja) - 54px)}
+  /* dos o más paneles en la misma pestaña: una sola hoja que los apila (antes quedaban uno encima del otro) */
+  body:not(.ctl)[data-tab=players] #leftbar:has(>:not(.rz)~:not(.rz)),body:not(.ctl)[data-tab=mine] #bottombar:has(>*~*){display:flex!important;flex-direction:column;gap:8px;position:fixed;left:0;right:0;bottom:calc(48px + var(--sab));width:auto;max-height:var(--hoja);overflow:auto;z-index:30;padding:8px;background:var(--frame);border:1px solid var(--trim);border-radius:16px 16px 0 0}
+  body:not(.ctl)[data-tab=players] #leftbar:has(>:not(.rz)~:not(.rz))>*:not(.rz),body:not(.ctl)[data-tab=mine] #bottombar:has(>*~*)>*{position:static!important;flex:none;width:auto!important;height:auto!important;max-height:none!important;overflow:visible;border-radius:var(--r)}
+}
+body.ctl #decision #dock{max-height:none;overflow:visible}
+/* la hoja de consulta abierta (Jugadores, Crónica, Mi hoja) queda por encima del panel de decisión, para que se lea completa; se cierra volviendo al tablero */
+@media (max-width:899px){
+  body:not(.ctl)[data-tab=players] #leftbar>*:not(.rz),body:not(.ctl)[data-tab=players] #leftbar:has(>:not(.rz)~:not(.rz)),body:not(.ctl)[data-tab=log] #logPanel,body:not(.ctl)[data-tab=sheet] #sheet{z-index:36!important}
+}
 
 /* La Brasa de Ónix — estilos propios (marcos, paneles y decisión vienen de ui/shell.css + tema) */
 #setup{background:radial-gradient(ellipse at center,rgba(10,6,4,.25),rgba(10,6,4,.72))!important}
@@ -515,6 +533,7 @@ body.ctl .dtray{display:none}
 .menu{max-width:640px;max-height:94vh;overflow:auto}.menu .lbl{font-weight:700;color:var(--ink2);margin-top:8px}.menu .seg{flex-wrap:wrap}.help h4{margin:10px 0 2px;color:var(--gold);font-family:var(--fh)}.help p{margin:0 0 4px}
 #map2d{position:absolute;inset:0;background:#1c3440;z-index:2}#map2d svg{width:100%;height:100%}#map2d text{fill:#f4e8c8;font:700 11px Georgia;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:3}#map2d text.rg{font-size:17px;fill:#ffd98a;opacity:.75}#map2d .nd{cursor:pointer}
 @media(max-width:899px){#tower{bottom:120px;transform:translateX(-50%) scale(.8)}#tower .tw{display:none}.popup{top:60px}.scard .half{width:150px}}
+@media (max-width:899px){.menu{max-height:calc(var(--vvh) - 16px - var(--sat) - var(--sab))}}
 
 </style>
 </head>

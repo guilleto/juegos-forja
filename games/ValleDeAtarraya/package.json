@@ -1,0 +1,10 @@
+{
+  "name": "valle-de-atarraya",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Colocación de losetas y vecinos en un valle andino (2 a 5 jugadores, bots, mesa/LAN/hotseat).",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --no-open"
+  }
+}

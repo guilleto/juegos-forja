@@ -11,3 +11,5 @@ Alternativa sin instalar: descarga `JuegosForja.zip`, descomprime y abre `Jugar.
 `git clone` y abre `Jugar.bat` (requiere Node.js instalado). Cada juego también tiene su propio `jugar.bat` y `GUIA.html`.
 
 Para jugar en red LAN permite `node.exe` en el Firewall de Windows la primera vez.
+
+Volver a ejecutar el instalador actualiza los juegos y conserva las partidas guardadas. Fiesta Forja es un juego de grupo para TV y celulares (ver games/FiestaForja/LEEME.txt).

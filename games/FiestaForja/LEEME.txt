@@ -1,0 +1,156 @@
+FIESTA FORJA
+============
+
+ANTES DE QUE LLEGUE LA FAMILIA (5 minutos)
+1. Conecta este computador al WiFi de la casa y enchúfalo a la corriente.
+2. Desactiva la suspensión: Configuración > Sistema > Inicio/apagado > Suspender: Nunca.
+3. Doble clic en jugar.bat. Se abre una ventana negra y el navegador con el juego.
+4. Si Windows pregunta por el firewall, marca "Redes privadas" y dale "Permitir acceso".
+5. Pon el navegador en el televisor (cable HDMI) y presiona F11 para pantalla completa.
+6. PRUEBA con un celular: escanea el código QR y entra.
+
+PARA JUGAR
+- Todos en el MISMO WiFi (apaguen los datos móviles si no carga).
+- Escanean el QR, escriben su nombre, escogen dibujo y equipo.
+- En el computador escoges "Noche completa" (~30, ~60 o ~90 minutos): avanza sola,
+  con instrucciones antes de cada juego, tabla de puntos y podio al final.
+- O escoges un juego suelto. Los puntos se van acumulando.
+- "Sin prisa" da más tiempo. Recomendado si juegan personas mayores.
+- NOMBRES DE LOS EQUIPOS: en la TV toca el nombre del equipo (tiene un lápiz), o en el
+  celular "Cambiar nombre del equipo", antes de empezar un juego. "Noche nueva" los
+  devuelve a los originales.
+- "Repartir parejo" arma equipos del mismo tamaño.
+
+UN CELULAR POR EQUIPO (si no todos tienen batería)
+- En el celular del equipo escojan "Uno por equipo", escriban los nombres de todos y
+  el equipo. Cada equipo decide: unos con un solo celular y otros con uno por persona.
+- En la TV, la casilla "Un celular por equipo" deja esa opción marcada para quienes
+  vayan entrando.
+- Para agregar o quitar personas: botón de las personas (arriba en el celular) o, en la
+  TV, tocar un nombre ("Agregar persona" / "Sacar").
+- Cuando hay algo secreto sale "Pásale el celular a ...": solo esa persona toca
+  "Ya lo tengo".
+- Teléfono roto: pasan uno tras otro y el reloj se multiplica por las personas del
+  celular, máximo por 3 ("Siguiente" o "+20 s" ayudan). En cada voto deciden juntos
+  y vale por todos.
+- Sabelotodo y ¿Quién soy?: responde el equipo una vez; el celular va rotando.
+  En Sabelotodo tienen unos segundos de ventaja en la rapidez.
+- Si el celular se apaga y entran desde otro, escriban los mismos nombres y el mismo
+  equipo: recupera la lista.
+
+LOS JUEGOS
+- Teléfono roto (todos a la vez, dentro de cada equipo):
+  * Cada persona escoge una frase de 2 o 3 palabras (o escribe la suya) y arranca una
+    cadena. Las palabras cortas (el, la, un, de, con...) no cuentan.
+  * El segundo la dibuja. El tercero copia SOLO ese dibujo (no ve la frase), y así
+    hasta el último, que escribe qué ve. Máximo 6 pasos.
+  * En la TV sale cada cadena paso a paso, la frase original al final, y los otros
+    equipos votan "¿La tuvo bien?" Sí o No (15 s; empate cuenta como sí; si la
+    respuesta es exacta cuenta sola).
+  * Cada equipo puede ganar hasta 600 puntos, repartidos entre sus frases.
+  * En equipos de 2 la frase la pone el juego. Un equipo de 1 solo mira y vota.
+- Trazo veloz: uno dibuja y su equipo dice la respuesta EN VOZ ALTA. La casilla "Trazo
+  escribiendo" (solo juego suelto) vuelve al modo de escribir en el celular.
+- Figuras: el botón del rombo azul tiene línea, círculo, óvalo, cuadrado, rectángulo,
+  triángulo y estrella, con o sin relleno. El lápiz vuelve al trazo libre.
+- Para dibujar con detalle: pellizca con dos dedos (acercar y mover) o usa los botones
+  - , Ver todo y + . El botón de la paleta permite escoger cualquier color.
+- Sabelotodo: preguntas de cuatro opciones; responden todos.
+  * Racha por equipo: cuenta si acierta la mayoría de quienes respondieron. 2 seguidas
+    x1.5, 3 seguidas x2, 4 o más x3. Fallar (o no responder) vuelve a x1. Cada juego de
+    Sabelotodo empieza de cero.
+- ¿Quién soy?: pistas de difícil a fácil; un intento por equipo en cada pista.
+- Robar puntos: por turnos, cada equipo hace un reto en voz alta y un equipo rival toca
+  "Lo lograron" o "No". Si lo logran, escogen a quién robarle 250 puntos (en 15 s; si
+  no, sale el que va ganando). Nunca se quita más de lo que hay. Si nadie decide, no
+  cuenta.
+- La venganza: el último lugar reta al primero y cada uno hace un reto distinto. Juzga
+  un tercer equipo (con 2 equipos, cada uno juzga al otro). Si el último lo logra y el
+  primero no, le quita hasta 500 puntos. Si empatan hay una ronda más y, si vuelven a
+  empatar, todo queda igual.
+- Mímica: uno actúa, su equipo adivina en voz alta.
+- Cuatro imágenes, una palabra: todos los equipos escriben a la vez, sin límite de
+  intentos (uno por segundo). El primero gana 200, luego 120, 80 y 50. A mitad del tiempo
+  sale la primera letra. Son 6 palabras de 40 s (60 s con "Sin prisa").
+- El titiritero: una persona lee una escena en su celular ("Banda de rock", "Bus
+  escolar"...) y, sin hablar ni actuar, mueve a sus compañeros como títeres.
+  * Las escenas usan de 1 a 4 títeres, según cuántas personas haya en el equipo. El
+    celular del titiritero dice qué hace cada uno.
+  * Todo el equipo adivina en voz alta, también los títeres. Cada escena vale 150.
+  * Un equipo rival toca "Adivinaron" o "Pasar". Hay robo igual que en Mímica (+100).
+  * El turno dura 2 minutos (2 y medio con "Sin prisa"). Se necesitan 2 personas o más.
+  * Muevan a los demás con cuidado, y solo a quien quiera ser títere.
+- NADIE SE CALIFICA SOLO (Mímica, El titiritero y Trazo veloz): en cada turno aprueba UN equipo rival
+  (van rotando). Solo ese equipo ve la palabra y tiene el botón "Adivinaron" (en Mímica
+  también "Pasar"). La TV y los celulares dicen quién aprueba.
+- ROBO: con 3 equipos o más, si se acaba el tiempo, los demás rivales (que no vieron la
+  palabra) la pueden decir en voz alta; el equipo juez toca "Robó ..." o "Nadie" (+100).
+  Con 2 equipos no hay robo. Si el equipo juez no está conectado, los botones salen en
+  la TV.
+
+MISIONES SECRETAS (duran toda la noche)
+- Con la casilla "Misiones secretas" marcada, al empezar una "Noche completa" cada persona
+  tiene una misión distinta. Se ve en el celular con el botón de la carita que pide silencio,
+  arriba, en cualquier momento. Quien llegue tarde también recibe la suya.
+- Celular de equipo: tocas tu nombre, confirmas que nadie más mira y ves tu misión.
+- Cuando la logres, toca "¡La cumplí!" (se puede deshacer hasta la revisión).
+- Antes del podio la TV muestra una por una las marcadas y los otros equipos votan
+  "¿La cumplió?" Sí o No (15 s; empate cuenta como sí). Sí = +150 para el equipo.
+  Si nadie marcó ninguna, va directo al podio.
+- Sin noche completa: en la sala están "Repartir misiones" y "Revisar misiones".
+
+REGLAS ESPECIALES (botón "Reglas especiales" en la sala; las cuatro vienen prendidas)
+- Robar puntos y La venganza salen por sorpresa entre los juegos de la Noche completa.
+  Cada una empieza con 25% de probabilidad. Al terminar cada juego se sortea: si no sale,
+  sube 15 puntos (25, 40, 55...); si sale, baja a la mitad de lo que tenía (55 pasa a 27).
+  No salen dos seguidas, ni antes de que haya puntos, ni después del último juego.
+- Doble o nada (Sabelotodo): antes de responder se toca el botón del dado. Si acierta,
+  lo que aporta ese celular vale el doble; si falla, resta 50. No responder no quita
+  nada. Son 3 usos por celular en cada Sabelotodo. Primero se saca el promedio del
+  equipo (con los dobles) y después se multiplica por la racha, solo si dio positivo.
+  Ningún equipo baja de cero.
+- Comodines: cada equipo tiene uno de cada uno por noche (vuelven al empezar otra
+  noche o con "Noche nueva"). El botón sale en el celular solo cuando sirve: un toque
+  pregunta "¿Usar?" y el segundo lo gasta.
+  * 50/50 (Sabelotodo): le quita dos opciones malas solo a ese equipo.
+  * +20 s: más tiempo para todos en Sabelotodo, o en el turno propio de Trazo veloz
+    y Mímica.
+  * Pista extra (¿Quién soy?): ese equipo ve la siguiente pista antes que los demás,
+    por los mismos puntos de la pista actual.
+  * Escudo: se usa solo y salva la mitad en un robo (o en La venganza).
+
+SONIDOS
+- El reloj hace tic en los últimos 10 segundos, más agudo en los últimos 5 y una
+  chicharra al llegar a cero. Suena en la TV (botón del altavoz para silenciar) y en el
+  celular de quien tiene algo que hacer.
+- El navegador solo deja sonar después de un primer clic o toque. Sube el volumen del
+  televisor; en iPhone el interruptor de silencio apaga los sonidos.
+
+BOTONES DEL ANFITRIÓN (abajo en la pantalla)
+Pausa · +20 s · Siguiente (avanzar ya) · Saltar (descartar) · Estrella (puntos)
+· Personas (cambiar de equipo o sacar a alguien) · Sonido · Salir.
+En "Noche completa" también está "Otro juego", para pasar al siguiente.
+En "Teléfono roto" suelto, cada paso de la revisión avanza con "Siguiente".
+
+SI ALGO FALLA
+- El celular no abre la página:
+  * Revisa que esté en el mismo WiFi (no en el de invitados).
+  * Firewall: Panel de control > Firewall de Windows > Permitir una aplicación >
+    "Node.js" con la casilla "Privada" marcada. Y la red WiFi debe estar como
+    "Privada" (Configuración > Red e Internet > WiFi > propiedades de la red).
+  * Si en la pantalla hay varias direcciones, escoge en la lista la que empieza
+    por 192.168.
+  * Algunos routers aíslan los equipos entre sí. Solución: activa la "Zona con
+    cobertura inalámbrica" del computador y conecta ahí los celulares (máximo 8),
+    o usa otro router.
+- El celular se durmió o se recargó: vuelve solo. Si pide nombre, escribe el
+  MISMO nombre y recupera su puesto.
+- La pantalla dice "Sin conexión": mira que la ventana negra siga abierta.
+  Si la cerraste, abre jugar.bat otra vez; puntos y jugadores se conservan.
+- El juego parece congelado: no hagas clic dentro de la ventana negra (Windows la
+  pausa). Si pasó, haz clic en ella y presiona Enter.
+- "El puerto 5450 ya está en uso": ejecuta liberar-puerto.bat y escribe 5450.
+- Empezar de cero (borrar jugadores y puntos): botón "Noche nueva". Recuerda las
+  preguntas y palabras que ya salieron, para no repetirlas hasta gastarlas todas.
+
+Prueba técnica (opcional): node test/bots.js

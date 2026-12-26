@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
+<title>Fiesta Forja</title>
+<link rel="stylesheet" href="/comun.css">
+<style>
+html{font-size:18px}
+body{min-height:100vh;min-height:100dvh;line-height:1.3}
+#app{max-width:34rem;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(.4rem + env(safe-area-inset-top)) calc(.55rem + env(safe-area-inset-right)) calc(.5rem + env(safe-area-inset-bottom)) calc(.55rem + env(safe-area-inset-left));display:flex;flex-direction:column;gap:.45rem}
+/* pantallas de dibujo: exactamente el alto real del celular, el lienzo toma lo que sobre */
+#app.fit{height:100vh;height:100dvh;min-height:32rem}
+#app.fit #screen{flex:1;min-height:0}
+#top{display:flex;align-items:center;gap:.5rem;color:#fff;font-weight:800}
+#top .av{font-size:1.7rem;border-radius:50%;width:2.6rem;height:2.6rem;display:flex;align-items:center;justify-content:center;flex:none}
+#top .nm{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.95rem}
+#clock{font-size:1.5rem;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.25);border-radius:.6rem;padding:0 .55rem;min-width:3.2rem;text-align:center}
+#clock.low{background:#ff3b52}
+#whoBar{text-align:center}
+.judgeline{color:#fff;font-weight:800;font-size:.85rem;line-height:1.2;margin-top:.15rem}
+#whoBar .who{font-size:1.15rem}
+#screen{display:flex;flex-direction:column;justify-content:center;gap:.5rem;flex:1 0 auto}
+/* las respuestas crecen para usar todo el alto del celular: más fáciles de tocar */
+#screen .opt,#screen .choice,#screen #got{flex:1 0 auto}
+#screen #begin{min-height:30vh}
+.card{flex:none}
+.card{padding:.8rem}
+h1{color:#fff;text-align:center;font-size:2rem}
+h2{font-size:1.35rem;text-align:center}
+.center{text-align:center}
+.muted{color:#6c5c94;font-size:.95rem}
+.big{width:100%;min-height:3.4rem;font-size:1.25rem}
+.row{display:flex;gap:.5rem}
+.row>*{flex:1}
+.emojis{display:grid;grid-template-columns:repeat(8,1fr);gap:.25rem;margin:.35rem 0}
+.emojis button{font-size:1.45rem;padding:0;min-height:2.5rem;border-radius:.6rem}
+.lbl{display:block;margin:.55rem 0 .35rem}
+.teams.many{grid-template-columns:repeat(3,1fr);gap:.35rem}
+.teams.many button{font-size:.8rem;padding:.2rem}
+.mates{display:flex;flex-wrap:wrap;justify-content:center;gap:.15rem .8rem}
+@media (max-height:700px){
+  #app:not(.fit){gap:.3rem}
+  h1{font-size:1.5rem}
+  .card{padding:.55rem}
+  .emo{font-size:2.6rem}
+  .emojis{margin:.25rem 0;gap:.2rem}
+  .emojis button{min-height:2.2rem;font-size:1.3rem}
+  .lbl{margin:.3rem 0 .25rem}
+  input{padding:.4rem .6rem}
+  .teams button{min-height:2.6rem}
+  .big{min-height:3rem}
+}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.teams button{min-height:2.9rem;color:#fff;padding:.3rem;font-size:.95rem}
+.teams button.sel{outline:.25em solid #2a1650;filter:none}
+.opt{width:100%;text-align:left;min-height:3.8rem;font-size:1.15rem;color:#fff}
+.huge{font-size:2.2rem;font-weight:900;text-align:center;line-height:1.15;word-break:break-word}
+.emo{font-size:4rem;text-align:center}
+#toast{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,200%);background:#2a1650;color:#fff;padding:.6rem 1rem;border-radius:.8rem;z-index:20;transition:transform .25s;max-width:92vw;text-align:center;font-weight:700}
+#toast.on{transform:translate(-50%,0)}
+#net{display:none;background:#ff3b52;color:#fff;text-align:center;border-radius:.6rem;padding:.25rem;font-weight:800}
+#pause{display:none;position:fixed;inset:0;background:rgba(30,8,60,.88);color:#fff;z-index:15;align-items:center;justify-content:center;font-size:2rem;font-weight:900;text-align:center;padding:1rem}
+.pad{flex:1;min-height:0;display:flex;flex-direction:column;gap:.35rem}
+.paper{flex:1;min-height:9rem;position:relative;overflow:hidden;border-radius:.7rem;background:rgba(255,255,255,.28)}
+.paper canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.toolbox{flex:none;display:flex;flex-direction:column;gap:.3rem}
+.colors{display:grid;grid-template-columns:repeat(8,1fr);gap:.22rem}
+.colors button{height:clamp(1.75rem,4.8vh,2.7rem);padding:0;border:.12rem solid #fff;border-radius:.5rem;box-shadow:none}
+.colors button.sel{outline:.22rem solid #2a1650;outline-offset:-.02rem;transform:scale(1.08)}
+.colors.shapes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.colors.shapes button{height:auto!important;min-height:2.5rem;aspect-ratio:auto;border-radius:.7rem;background:#fff;color:#2a1650;display:flex;align-items:center;justify-content:center;gap:.05rem;flex-direction:column;line-height:1;font-size:.72rem;font-weight:800;padding:.1rem}
+.colors.shapes button.sel{background:#d9c6ff}
+.colors.shapes canvas,.tools canvas{width:1.7rem;height:1.3rem;flex:none;background:none}
+.colors.shapes .fillbtn{font-size:.85rem}
+.tools{display:grid;grid-template-columns:repeat(6,1fr);gap:.26rem}
+.tools button,.tools .custom{padding:0;height:clamp(2.2rem,5.6vh,3rem);display:flex;align-items:center;justify-content:center;font-size:1.15rem;border-radius:.7rem;box-shadow:0 .15em 0 rgba(42,22,80,.22)}
+.tools button.sel{background:#d9c6ff;outline:.18rem solid #7b3fe4}
+.tools button.all{font-size:.72rem;line-height:1;white-space:normal;letter-spacing:-.02em}
+.tools .custom{position:relative;background:#fff;border:.2rem solid;overflow:hidden}
+.tools .custom.sel{outline:.2rem solid #2a1650}
+.tools .custom input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;padding:0;border:0}
+.dot{display:block;border-radius:50%;background:#2a1650}
+#app.fit #screen>.card{padding:.4rem .6rem}
+#app.fit #send{min-height:2.8rem}
+input,textarea{font-size:18px}
+/* con el teclado abierto: todo cabe en lo que queda visible */
+#app.typing{position:fixed;left:0;right:0;top:var(--vvt,0);height:var(--vvh,100%);min-height:0;overflow:hidden;gap:.3rem;padding-top:.3rem;padding-bottom:.3rem}
+#app.typing #screen{flex:1 1 0;min-height:0;justify-content:flex-start;overflow:hidden;gap:.3rem}
+#app.typing #top .av{width:1.9rem;height:1.9rem;font-size:1.2rem}
+#app.typing #top .nm div{display:none}
+#app.typing #clock{font-size:1.2rem}
+#app.typing .ctx{flex:0 1 auto;min-height:0;overflow:auto;padding:.4rem .6rem}
+#app.typing .ctx.picbox{flex:1 1 0;min-height:3.5rem;display:flex;flex-direction:column;padding:.25rem;overflow:hidden}
+#app.typing .picbox canvas{flex:1 1 0;min-height:0;width:100%;aspect-ratio:auto;object-fit:contain;background:none}
+#app.typing .composer{flex:none}
+#app.typing ~ #toast{bottom:auto;top:.4rem;transform:translate(-50%,-300%)}
+#app.typing ~ #toast.on{transform:translate(-50%,0)}
+#app.typing.short #whoBar,#app.typing.short .extra,#app.typing.short .ctx .muted{display:none}
+#app.typing.short .ctx h2{font-size:1.05rem}
+#app.typing.short .composer textarea{height:3.6rem}
+#app.typing.short .composer .big{min-height:2.7rem;margin-top:.3rem}
+#app.typing.tiny #top{display:none}
+#app.typing.tiny .composer{display:flex;gap:.3rem;align-items:stretch}
+#app.typing.tiny .composer textarea{height:2.8rem}
+#app.typing.tiny .composer input,#app.typing.tiny .composer textarea{flex:1;min-width:0}
+#app.typing.tiny .composer .big{width:auto;flex:none;margin:0;font-size:1rem}
+#app.typing.tiny .composer .res{display:none}
+.composer .res{color:#fff;text-shadow:0 1px 3px rgba(20,8,45,.7)}
+.composer textarea{display:block;resize:none}
+.composer .big{margin-top:.45rem}
+#app.typing.tiny #screen.withpic{flex-direction:row;align-items:stretch}
+#app.typing.tiny .withpic .ctx.picbox{flex:1 1 0;min-width:0}
+#app.typing.tiny .withpic .composer{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center}
+#app.typing.tiny .withpic .composer textarea{flex:none;height:3.6rem}
+/* celular pequeño en vertical: encabezado y consigna compactos para agrandar el lienzo */
+@media (orientation:portrait) and (max-height:720px){
+  #app.fit{gap:.25rem;padding-top:calc(.25rem + env(safe-area-inset-top));padding-bottom:calc(.3rem + env(safe-area-inset-bottom))}
+  #app.fit #top .av{width:1.8rem;height:1.8rem;font-size:1.15rem}
+  #app.fit #top .nm div{display:none}
+  #app.fit #clock{font-size:1.15rem}
+  #app.fit #whoBar .who{font-size:.8rem;padding:.1rem .7rem}
+  #app.fit #screen{gap:.3rem}
+  #app.fit #screen>.card{padding:.2rem .5rem;line-height:1.15}
+  #app.fit #screen>.card .muted{display:inline;font-size:.8rem;margin-right:.3rem}
+  #app.fit #screen>.card b{font-size:1rem!important}
+  #app.fit #send{min-height:2.5rem;font-size:1.05rem}
+  #app.fit .colors button{height:1.7rem}
+  #app.fit .tools button,#app.fit .tools .custom{height:2.15rem}
+}
+/* celular acostado: lienzo a la izquierda, herramientas a la derecha */
+@media (orientation:landscape) and (max-height:560px){
+  #app.fit{max-width:none;min-height:0;gap:.25rem;padding-top:calc(.25rem + env(safe-area-inset-top));padding-bottom:calc(.25rem + env(safe-area-inset-bottom))}
+  #app.fit #whoBar{display:none}
+  #app.fit #top .av{width:1.7rem;height:1.7rem;font-size:1.1rem}
+  #app.fit #top .nm div{display:none}
+  #app.fit #clock{font-size:1.1rem}
+  #app.fit #screen{display:grid;grid-template-columns:minmax(0,1fr) 17rem;grid-template-rows:auto minmax(0,1fr) auto;gap:.3rem .5rem;justify-content:stretch}
+  #app.fit #screen>.card{grid-column:2;grid-row:1;padding:.2rem .4rem}
+  #app.fit #screen>.card b{font-size:1rem!important}
+  #app.fit .pad{display:contents}
+  #app.fit .paper{grid-column:1;grid-row:1/4;min-height:0}
+  #app.fit .toolbox{grid-column:2;grid-row:2;min-height:0;overflow:auto;justify-content:center}
+  #app.fit .colors button{height:clamp(1.5rem,8vh,2.6rem)}
+  #app.fit .tools button,#app.fit .tools .custom{height:clamp(1.8rem,9.5vh,2.8rem)}
+  #app.fit #send{grid-column:2;grid-row:3;min-height:2.3rem;font-size:1.05rem}
+}
+.feed div{padding:.15rem 0;border-bottom:1px solid #eee;word-break:break-word}
+.score{display:flex;justify-content:space-between;gap:.5rem;padding:.35rem .6rem;border-radius:.6rem;color:#fff;font-weight:800;margin-top:.3rem}
+.clue{padding:.35rem 0;border-bottom:1px solid #eadfff;font-size:1.1rem}
+.clue:last-child{font-weight:800}
+/* teléfono roto */
+.ideas{display:flex;flex-direction:column;gap:.3rem}
+.ideas .idea{font-size:.95rem;padding:.35rem .6rem;min-height:2.5rem;line-height:1.15}
+#app.fit #screen>.ref{padding:.2rem .4rem;cursor:pointer}
+.ref canvas{display:block;margin:0 auto;height:clamp(5rem,17vh,11rem);width:auto;max-width:100%;aspect-ratio:4/3;border:1px solid #ddd;border-radius:.4rem;background:#fff}
+#app.fit #screen>.ref .muted{display:block;margin:0;font-size:.75rem}
+@media (orientation:portrait) and (max-height:720px){
+  #app.fit #screen>.ref{display:flex;align-items:center;gap:.4rem}
+  #app.fit #screen>.ref .muted{flex:1;font-size:.8rem}
+  .ref canvas{height:4.6rem;margin:0}
+}
+#zoomref{position:fixed;inset:0;z-index:16;background:rgba(30,8,60,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;color:#fff;font-weight:800;padding:.5rem}
+#zoomref canvas{width:100%;max-height:85vh;object-fit:contain;background:none;aspect-ratio:4/3}
+/* papeles del titiritero */
+.roles{display:grid;gap:.3rem;text-align:left;margin:.3rem 0 .5rem}
+.roles div{background:#f1eaff;border-radius:.7rem;padding:.35rem .6rem;font-size:1.05rem;line-height:1.2}
+.roles b{display:block;font-size:.8rem;color:#6a5a8c}
+/* cuatro imágenes */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin:.35rem 0}
+.four div{background:#f1eaff;border-radius:.7rem;font-size:2.9rem;line-height:1;padding:.55rem 0;overflow:hidden}
+.blanks{font-size:1.6rem;font-weight:900;letter-spacing:.14em;word-spacing:.4em;line-height:1.2}
+
+/* un celular por equipo */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-bottom:.45rem}
+.modes button{font-size:.85rem;padding:.3rem;min-height:2.6rem}
+.modes button.sel{background:#d9c6ff;outline:.2rem solid #7b3fe4}
+.add{display:flex;gap:.35rem}
+.add input{flex:1;min-width:0}
+.add button{flex:none;font-size:.95rem;padding:.3rem .7rem}
+.people{display:flex;flex-wrap:wrap;gap:.3rem;margin:.45rem 0}
+.people button{font-size:.9rem;padding:.25rem .6rem;min-height:2.2rem}
+.handoff{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.7rem;text-align:center;color:#fff}
+.handoff .emo{font-size:5.5rem;line-height:1}
+.handoff .who-next{font-size:2.6rem;font-weight:900;line-height:1.1;word-break:break-word;max-width:100%}
+.handoff p{font-size:1.05rem}
+.handoff .big{min-height:5rem;font-size:1.6rem}
+#roster{position:fixed;inset:0;background:rgba(30,8,60,.92);z-index:14;display:flex;align-items:center;justify-content:center;padding:.7rem}
+#roster .card{width:100%;max-width:30rem;max-height:100%;overflow:auto}
+#team-btn{flex:none;font-size:1rem;padding:.2rem .55rem;min-height:2.2rem;color:#2a1650}
+#whoBar .who{display:inline-block;max-width:100%;white-space:normal}
+/* misión secreta */
+#mis-btn{flex:none;font-size:1.15rem;padding:.1rem .5rem;min-height:2.2rem}
+#app.fit #mis-btn{min-height:1.8rem;font-size:1rem}
+#secret{position:fixed;inset:0;background:rgba(30,8,60,.96);z-index:14;display:flex;padding:.7rem;overflow:auto}
+#secret .card{margin:auto;width:100%;max-width:30rem;display:flex;flex-direction:column;gap:.6rem;text-align:center}
+#secret .mtext{font-size:1.45rem;font-weight:900;line-height:1.2;background:#f1eaff;border-radius:.8rem;padding:.8rem}
+/* comodines y Doble o nada: una sola fila, solo cuando se pueden usar */
+#cards{display:flex;gap:.35rem;flex:none}
+#cards:empty{display:none}
+#cards button{flex:1 1 auto;min-height:2.6rem;padding:.15rem .4rem;font-size:.9rem;line-height:1.05;border-radius:.8rem}
+#cards button.on{background:#ffcf3f;outline:.18rem solid #fff}
+#app.fit #cards button{min-height:2.2rem}
+#app.typing.short #cards{display:none}
+@media (max-height:700px){#screen .opt{min-height:2.9rem;padding-top:.4em;padding-bottom:.4em}}
+@media (orientation:landscape) and (max-height:560px){
+  #app.fit #cards{position:fixed;top:calc(.2rem + env(safe-area-inset-top));left:45%}
+  #app.fit #cards button{min-height:1.8rem}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="net">Sin conexión, reconectando…</div>
+  <div id="top"></div>
+  <div id="whoBar"></div>
+  <div id="cards"></div>
+  <div id="screen"></div>
+</div>
+<div id="pause">⏸️<br>Juego en pausa</div>
+<div id="toast"></div>
+<noscript>Este juego necesita JavaScript.</noscript>
+<script src="/comun.js"></script>
+<script>
+'use strict';
+var h = FF.h;
+var $ = function (id) { return document.getElementById(id); };
+var token = FF.store.get('ff_token') || (location.hash.indexOf('#t=') === 0 ? location.hash.slice(3) : null);
+var S = null, conn = null, curKey = null, updater = null, info = null;
+var form = { name: FF.store.get('ff_name') || '', emoji: FF.store.get('ff_emoji') || '🦊', team: null };
+var memo = {}; // lo escrito sobrevive a los redibujos
+var teamForm = { shared: null, names: [] }; // "un celular por equipo"
+var lastTurn = null;
+
+var toastT;
+function toast(msg) { var t = $('toast'); t.textContent = msg; t.className = 'on'; clearTimeout(toastT); toastT = setTimeout(function () { t.className = ''; }, 2600); }
+function setToken(t) {
+  token = t; FF.store.set('ff_token', t);
+  try { history.replaceState(null, '', t ? '#t=' + t : location.pathname); } catch (e) { }
+}
+/* En el celular de equipo cada acción va a nombre de quien lo tiene */
+function turnPid() { return S && S.me && S.me.shared && S.game && S.game.turn ? S.game.turn.pid : undefined; }
+function act(data) {
+  data.token = token;
+  if (data.as === undefined) data.as = turnPid();
+  return FF.post('/api/act', data).catch(function (e) {
+    if (e.gone) leave(); else toast(e.status ? e.message : 'Sin conexión, intenta otra vez');
+    throw e;
+  });
+}
+function quiet(p) { p.catch(function () { }); }
+function leave() {
+  setToken(null); if (conn) { conn.close(); conn = null; }
+  S = null; curKey = null; showJoin();
+}
+function start() {
+  if (!token) return showJoin();
+  setToken(token);
+  if (conn) conn.close();
+  conn = FF.connect('/events?role=phone&t=' + encodeURIComponent(token), {
+    state: function (s) { if (s.gone) return leave(); S = s; render(); },
+  }, function (ok) { $('net').style.display = ok ? 'none' : 'block'; });
+}
+
+/* ---------- Entrar ---------- */
+function showJoin() {
+  $('app').classList.remove('fit', 'typing'); fitters = [];
+  FF.clear($('cards')); cardKey = '';
+  updater = null; FF.clear($('top')); FF.clear($('whoBar')); $('pause').style.display = 'none'; closeRoster(); closeSecret();
+  var scr = $('screen'); FF.clear(scr);
+  scr.appendChild(h('h1', { class: 'in' }, '🎄 Fiesta Forja'));
+  var name = h('input', { id: 'name', maxlength: 16, placeholder: 'Tu nombre', autocomplete: 'off', value: form.name, oninput: function () { form.name = name.value; } });
+  var emojis = h('div', { class: 'emojis' }), teams = h('div', { class: 'teams' });
+  var people = h('div', { class: 'people' });
+  var member = h('input', { id: 'member', maxlength: 16, placeholder: 'Nombre', autocomplete: 'off', enterkeyhint: 'done' });
+  function addName() {
+    var v = member.value.trim(); if (!v) return false;
+    teamForm.names.push({ name: v }); member.value = ''; paint(); return true;
+  }
+  var modes = h('div', { class: 'modes' });
+  var solo = h('div', null, h('b', null, '¿Cómo te llamas?'), name, emojis);
+  var shared = h('div', null, h('b', null, '¿Quiénes van a usar este celular?'),
+    h('form', { class: 'add', onsubmit: function (ev) { ev.preventDefault(); addName(); member.focus(); } }, member, h('button', { class: 'pri', id: 'add-member' }, '➕ Agregar')), people);
+  var go = h('button', { class: 'pri big', id: 'join', onclick: function () {
+    if (teamForm.shared) { addName(); if (!teamForm.names.length) { toast('Agrega al menos un nombre'); member.focus(); return; } }
+    else if (!form.name.trim()) { toast('Escribe tu nombre'); name.focus(); return; }
+    go.disabled = true;
+    var data = teamForm.shared ? { shared: true, names: teamForm.names, team: form.team } : { name: form.name, emoji: form.emoji, team: form.team };
+    FF.post('/api/join', data).then(function (r) {
+      teamForm.names = [];
+      FF.store.set('ff_name', form.name); FF.store.set('ff_emoji', form.emoji);
+      setToken(r.token); curKey = null; start();
+    }).catch(function (e) { go.disabled = false; toast(e.status ? e.message : 'No pude conectar. ¿Estás en el mismo WiFi?'); });
+  } }, '¡Entrar!');
+  scr.appendChild(h('div', { class: 'card in' }, modes, solo, shared, h('b', { class: 'lbl' }, 'Escoge tu equipo'), teams, h('div', { style: 'height:.7rem' }), go));
+  function paint() {
+    FF.clear(emojis); FF.clear(teams); FF.clear(modes); FF.clear(people);
+    [[false, '📱 Mi celular'], [true, '🔄 Uno por equipo']].forEach(function (m) {
+      modes.appendChild(h('button', { type: 'button', id: m[0] ? 'mode-team' : 'mode-solo', class: !!teamForm.shared === m[0] ? 'sel' : '', onclick: function () { teamForm.shared = m[0]; paint(); } }, m[1]));
+    });
+    solo.style.display = teamForm.shared ? 'none' : ''; shared.style.display = teamForm.shared ? '' : 'none';
+    go.textContent = teamForm.shared ? '¡Entrar como equipo!' : '¡Entrar!';
+    teamForm.names.forEach(function (p, i) {
+      people.appendChild(h('button', { type: 'button', title: 'Quitar', onclick: function () { teamForm.names.splice(i, 1); paint(); } }, p.name + ' ✕'));
+    });
+    teams.className = 'teams' + (info && info.teams.length > 4 ? ' many' : '');
+    (info ? info.emojis : [form.emoji]).forEach(function (e) {
+      emojis.appendChild(h('button', { type: 'button', class: e === form.emoji ? 'sel' : '', onclick: function () { form.emoji = e; paint(); } }, e));
+    });
+    (info ? info.teams : []).forEach(function (t) {
+      var n = info.players.filter(function (p) { return p.team === t.i; }).length;
+      teams.appendChild(h('button', { type: 'button', class: t.i === form.team ? 'sel' : '', style: 'background:' + t.color, onclick: function () { form.team = t.i; paint(); } }, t.icon + ' ' + t.name + ' (' + n + ')'));
+    });
+  }
+  paint();
+  fetch('/api/info', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    info = j;
+    if (teamForm.shared === null) teamForm.shared = !!j.shared; // el anfitrión puede dejarlo activado para todos
+    if (form.team === null) {
+      var count = j.teams.map(function (t) { return j.players.filter(function (p) { return p.team === t.i; }).length; });
+      form.team = count.indexOf(Math.min.apply(null, count));
+    }
+    paint();
+  }).catch(function () { toast('No pude conectar con el juego'); });
+}
+
+/* ---------- Lienzo ---------- */
+var seq = Math.floor(Math.random() * 1e6) * 100;
+var sending = Promise.resolve();
+var fitters = [];
+function refit() { fitters.forEach(function (f) { f(); }); }
+window.addEventListener('resize', refit);
+window.addEventListener('orientationchange', function () { setTimeout(refit, 300); });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', refit);
+var SHAPES = [['linea', 'Línea'], ['circulo', 'Círculo'], ['ovalo', 'Óvalo'], ['cuadrado', 'Cuadrado'], ['rectangulo', 'Rectángulo'], ['triangulo', 'Triángulo'], ['estrella', 'Estrella']];
+var tool = { c: '#1b1b2f', w: 1, e: false, s: null, f: false, custom: '#8a2be2' }; // se recuerda entre turnos
+
+function makePad(key, onReady) {
+  var as = turnPid(); // los envíos atrasados siguen a nombre de quien dibujó
+  var strokes = [], cur = null, pend = [], sent = false, timer = null;
+  var pointers = {}, from = null, picking = false, drawing = null, pinch = null, gesture = false;
+  var view = { z: 1, cx: 500, cy: 375 }, cw = 0, ch = 0, dpr = 1, raf = 0;
+  var canvas = h('canvas', { id: 'pad' });
+  var ctx = canvas.getContext('2d');
+
+  function push(m) { // cola en orden, reintenta si se cae la red
+    m.type = 'draw'; m.key = key; m.as = as;
+    var tries = 0;
+    var one = function () {
+      m.token = token;
+      return FF.post('/api/act', m).catch(function (e) {
+        if (e.status) { if (e.gone) leave(); return; }
+        if (++tries > 20) return;
+        return new Promise(function (r) { setTimeout(r, 600); }).then(one);
+      });
+    };
+    sending = sending.then(one);
+  }
+  function flush() {
+    clearTimeout(timer); timer = null;
+    while (cur && pend.length) { sent = true; push({ op: 'stroke', i: cur.i, c: cur.c, w: cur.w, e: cur.e, f: cur.f, pts: pend.splice(0, 600) }); }
+  }
+
+  /* Vista: el dibujo siempre se guarda en 1000 x 750; el zoom solo cambia lo que se ve */
+  function scale() { return Math.max(0.01, Math.min((cw - 6) / 1000, (ch - 6) / 750)) * view.z; }
+  function clampView() {
+    var s = scale(), vw = cw / s, vh = ch / s;
+    view.cx = vw >= 1000 ? 500 : Math.max(vw / 2, Math.min(1000 - vw / 2, view.cx));
+    view.cy = vh >= 750 ? 375 : Math.max(vh / 2, Math.min(750 - vh / 2, view.cy));
+  }
+  function transform() {
+    var s = scale();
+    ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (cw / 2 - view.cx * s), dpr * (ch / 2 - view.cy * s));
+  }
+  function paint() {
+    if (!cw) return;
+    clampView();
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    transform();
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1000, 750);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 1000, 750); ctx.clip();
+    strokes.forEach(function (s) { FF.stroke(ctx, s, 0, 1); });
+    ctx.restore();
+    canvas.setAttribute('data-view', [view.z, view.cx, view.cy, scale()].join(','));
+  }
+  function repaint() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; paint(); }); }
+  function fit() {
+    if (!paper.isConnected) return;
+    var w = paper.clientWidth, hh = paper.clientHeight;
+    if (!w || !hh) return;
+    cw = w; ch = hh; dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+    paint();
+  }
+  function local(ev) { var r = canvas.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
+  function logical(p) { var s = scale(); return { x: (p.x - cw / 2) / s + view.cx, y: (p.y - ch / 2) / s + view.cy }; }
+  function zoomBy(f) { view.z = Math.max(1, Math.min(8, view.z * f)); paint(); }
+
+  /* Trazos */
+  function add(l) {
+    var pt = [Math.max(0, Math.min(1000, Math.round(l.x))), Math.max(0, Math.min(750, Math.round(l.y)))];
+    var p = cur.p, n = p.length;
+    if (n && Math.abs(p[n - 2] - pt[0]) + Math.abs(p[n - 1] - pt[1]) < Math.max(1, 3 / view.z)) return;
+    if (n > 4000) return;
+    p.push(pt[0], pt[1]); pend.push(pt[0], pt[1]);
+    transform(); FF.stroke(ctx, cur, Math.max(0, n - 2), 1);
+    // el primer envío espera un poco: así un gesto de dos dedos casi nunca llega a la TV
+    if (!timer) timer = setTimeout(flush, sent ? 90 : 160);
+  }
+  /* Figura: se ve mientras se arrastra y se envía completa al soltar */
+  function drag(l) { cur.p = FF.shape(tool.s, from, l); repaint(); }
+  function finish() {
+    if (!cur) return;
+    if (from) {
+      var p = cur.p, big = p.some(function (v, i) { return Math.abs(v - p[i % 2]) > 8; });
+      from = null;
+      if (!big) return cancel();
+      pend = p.slice();
+    }
+    flush(); cur = null; drawing = null; }
+  function cancel() {
+    from = null;
+    if (!cur) return;
+    clearTimeout(timer); timer = null; pend.length = 0;
+    var i = strokes.indexOf(cur); if (i >= 0) strokes.splice(i, 1);
+    if (sent) push({ op: 'cancel', i: cur.i });
+    cur = null; drawing = null; paint();
+  }
+  function two() { var ids = Object.keys(pointers); return [pointers[ids[0]], pointers[ids[1]]]; }
+  function startPinch() {
+    var t = two(), mid = { x: (t[0].x + t[1].x) / 2, y: (t[0].y + t[1].y) / 2 };
+    pinch = { d: Math.max(10, Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y)), z: view.z, at: logical(mid) };
+  }
+
+  canvas.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    if (ev.isPrimary) { pointers = {}; pinch = null; gesture = false; finish(); } // limpia dedos "fantasma"
+    var p = local(ev);
+    pointers[ev.pointerId] = p;
+    try { canvas.setPointerCapture(ev.pointerId); } catch (e) { }
+    if (Object.keys(pointers).length >= 2) { gesture = true; cancel(); startPinch(); return; }
+    if (gesture) return;
+    var l = logical(p);
+    if (l.x < -15 || l.x > 1015 || l.y < -15 || l.y > 765) return;
+    if (strokes.length >= 800) return toast('Ya hay demasiados trazos');
+    drawing = ev.pointerId; sent = false;
+    cur = { i: ++seq, c: tool.c, w: tool.w, e: tool.e ? 1 : 0, f: tool.s && tool.s !== 'linea' && tool.f ? 1 : 0, p: [] };
+    strokes.push(cur);
+    if (tool.s) { from = l; drag(l); } else add(l);
+  });
+  canvas.addEventListener('pointermove', function (ev) {
+    if (!pointers[ev.pointerId]) return;
+    ev.preventDefault();
+    var p = pointers[ev.pointerId] = local(ev);
+    if (gesture) {
+      if (!pinch || Object.keys(pointers).length < 2) return;
+      var t = two(), mx = (t[0].x + t[1].x) / 2, my = (t[0].y + t[1].y) / 2;
+      view.z = Math.max(1, Math.min(8, pinch.z * Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y) / pinch.d));
+      var s = scale();
+      view.cx = pinch.at.x - (mx - cw / 2) / s; view.cy = pinch.at.y - (my - ch / 2) / s;
+      clampView(); repaint();
+      return;
+    }
+    if (cur && ev.pointerId === drawing) { if (from) drag(logical(p)); else add(logical(p)); }
+  });
+  function lift(ev) {
+    if (!pointers[ev.pointerId]) return;
+    delete pointers[ev.pointerId];
+    if (ev.pointerId === drawing) finish();
+    var n = Object.keys(pointers).length;
+    if (n < 2) pinch = null; else startPinch();
+    if (!n) gesture = false;
+  }
+  canvas.addEventListener('pointerup', lift);
+  canvas.addEventListener('pointercancel', lift);
+  ['touchstart', 'touchmove', 'gesturestart', 'gesturechange'].forEach(function (n) { canvas.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
+
+  var colors = h('div', { class: 'colors' }), tools = h('div', { class: 'tools' }), confirmT = null;
+  function b(label, name, onclick, cls, id) { return h('button', { type: 'button', 'aria-label': name, title: name, class: cls, id: id, onclick: onclick }, label); }
+  function icon(kind, fill) {
+    var c = h('canvas', { width: 80, height: 60 }), x = c.getContext('2d');
+    FF.stroke(x, { c: '#2a1650', w: 0, f: fill, p: FF.shape(kind, { x: kind === 'linea' || kind === 'ovalo' || kind === 'rectangulo' ? 12 : 16, y: kind === 'ovalo' || kind === 'rectangulo' ? 14 : 6 }, kind === 'ovalo' || kind === 'rectangulo' ? { x: 68, y: 46 } : { x: 64, y: 54 }) }, 0, 1);
+    return c;
+  }
+  function pickShape(k) { tool.s = k; tool.e = false; picking = false; paintTools(); }
+  function paintTools() {
+    FF.clear(colors); FF.clear(tools);
+    colors.classList.toggle('shapes', picking);
+    if (picking) {
+      SHAPES.forEach(function (s) { colors.appendChild(b([icon(s[0], tool.f && s[0] !== 'linea'), h('span', null, s[1])], s[1], function () { pickShape(s[0]); }, tool.s === s[0] ? 'sel' : '', 's-' + s[0])); });
+      colors.appendChild(b((tool.f ? '☑' : '☐') + ' Relleno', 'Relleno', function () { tool.f = !tool.f; paintTools(); }, 'fillbtn' + (tool.f ? ' sel' : ''), 'fill'));
+    } else FF.COLORS.forEach(function (c, i) {
+      var el = b(null, 'Color ' + (i + 1), function () { tool.c = c; tool.e = false; paintTools(); }, !tool.e && tool.c === c ? 'sel' : '');
+      el.style.background = c; colors.appendChild(el);
+    });
+    tools.appendChild(b('✏️', 'Lápiz', function () { pickShape(null); }, !tool.e && !tool.s ? 'sel' : '', 'pencil'));
+    tools.appendChild(b(tool.s ? icon(tool.s, tool.f && tool.s !== 'linea') : '🔷', 'Figuras', function () { picking = !picking; paintTools(); }, tool.s && !tool.e ? 'sel' : '', 'shapes'));
+    [0, 1, 2].forEach(function (w) {
+      var px = [7, 13, 21][w];
+      tools.appendChild(b(h('span', { class: 'dot', style: 'width:' + px + 'px;height:' + px + 'px' + (tool.e ? '' : ';background:' + tool.c) }), 'Grosor ' + (w + 1), function () { tool.w = w; paintTools(); }, tool.w === w ? 'sel' : ''));
+    });
+    tools.appendChild(b('🧽', 'Borrador', function () { tool.e = true; tool.s = null; picking = false; paintTools(); }, tool.e ? 'sel' : '', 'eraser'));
+    var input = h('input', { type: 'color', id: 'custom', 'aria-label': 'Otro color', value: tool.custom });
+    var box = h('label', { class: 'custom' + (!tool.e && tool.c === tool.custom && FF.COLORS.indexOf(tool.c) < 0 ? ' sel' : '') }, '🎨', input);
+    box.style.borderColor = tool.custom;
+    function chose() { tool.custom = tool.c = input.value.toLowerCase(); tool.e = false; }
+    input.addEventListener('input', chose);
+    input.addEventListener('change', function () { chose(); paintTools(); });
+    tools.appendChild(box);
+    tools.appendChild(b('↩️', 'Deshacer', function () { finish(); if (!strokes.length) return; strokes.pop(); paint(); push({ op: 'undo' }); }, '', 'undo'));
+    var clearBtn = b('🗑️', 'Borrar todo', function () {
+      if (!confirmT) { clearBtn.textContent = '¿Sí?'; clearBtn.className = 'warn'; confirmT = setTimeout(function () { confirmT = null; paintTools(); }, 2500); return; }
+      clearTimeout(confirmT); confirmT = null; finish(); strokes.length = 0; paint(); push({ op: 'clear' }); paintTools();
+    }, '', 'clear');
+    tools.appendChild(clearBtn);
+    tools.appendChild(b('➖', 'Alejar', function () { zoomBy(1 / 1.5); }, '', 'zout'));
+    tools.appendChild(b('Ver todo', 'Ver todo el dibujo', function () { view.z = 1; paint(); }, 'all', 'zall'));
+    tools.appendChild(b('➕', 'Acercar', function () { zoomBy(1.5); }, '', 'zin'));
+  }
+  paintTools();
+  var paper = h('div', { class: 'paper' }, canvas);
+  fitters.push(fit); setTimeout(fit, 0); setTimeout(fit, 250);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(paper);
+  // recupera lo ya dibujado si el celular se recargó
+  quiet(act({ type: 'getCanvas', key: key }).then(function (r) {
+    if (r.mine && r.mine.length && !strokes.length) { r.mine.forEach(function (s) { strokes.push(s); }); paint(); }
+    if (onReady) onReady(r);
+  }));
+  return { el: h('div', { class: 'pad' }, paper, h('div', { class: 'toolbox' }, colors, tools)), flush: function () { finish(); return sending; } };
+}
+
+/* ---------- Escribir con el teclado abierto ---------- */
+function isField(el) { return !!(el && el.closest && el.closest('.composer') && /^(INPUT|TEXTAREA)$/.test(el.tagName)); }
+function viewportSync() {
+  var app = $('app'), vv = window.visualViewport;
+  var height = vv ? vv.height : window.innerHeight;
+  app.style.setProperty('--vvh', height + 'px');
+  app.style.setProperty('--vvt', (vv ? vv.offsetTop : 0) + 'px');
+  app.classList.toggle('short', height < 440);
+  app.classList.toggle('tiny', height < 270);
+  // la pista más nueva siempre a la vista
+  setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('.ctx'), function (e) { e.scrollTop = e.scrollHeight; }); }, 30);
+}
+function setTyping(on) {
+  var app = $('app');
+  if (on) { viewportSync(); app.classList.add('typing'); window.scrollTo(0, 0); }
+  else app.classList.remove('typing');
+}
+document.addEventListener('focusin', function (e) { if (isField(e.target)) setTyping(true); });
+document.addEventListener('focusout', function () { setTimeout(function () { if (!isField(document.activeElement)) setTyping(false); }, 200); });
+if (window.visualViewport) ['resize', 'scroll'].forEach(function (n) { window.visualViewport.addEventListener(n, viewportSync); });
+window.addEventListener('resize', viewportSync);
+// tocar un botón no debe cerrar el teclado antes de que el toque cuente
+document.addEventListener('mousedown', function (e) { if ($('app').classList.contains('typing') && e.target.closest && e.target.closest('button')) e.preventDefault(); });
+
+/* ---------- Pantallas del juego ---------- */
+function card() { var a = [h, 'div', { class: 'card in' }]; var el = h('div', { class: 'card in center' }); for (var i = 0; i < arguments.length; i++) { var c = arguments[i]; if (c) el.appendChild(typeof c === 'object' ? c : h('div', null, c)); } return el; }
+function wait(emoji, title, sub) { return card(h('div', { class: 'emo' }, emoji), h('h2', null, title), sub ? h('p', { class: 'muted' }, sub) : null); }
+function team(i) { return S.teams[i] || { name: '?', color: '#888', icon: '', score: 0 }; }
+function verdictCard(g) {
+  var r = g.result;
+  return card(h('div', { class: 'emo' }, r.ok ? '✅' : '❌'), h('h2', null, r.ok ? '¡La tuvo bien!' : 'No la tuvo'),
+    h('p', null, '“' + g.phrase + '” → “' + g.guess + '”'),
+    h('p', { class: 'muted' }, (r.auto === 'exacto' ? 'Respuesta exacta. ' : r.auto === 'sin' ? 'No alcanzó a escribir. ' : 'Sí ' + r.yes + ' · No ' + r.no + '. ') + (r.ok ? team(r.team).name + ' +' + r.pts : '')));
+}
+function scores(gained) {
+  return S.teams.slice().sort(function (a, b) { return b.score - a.score; }).map(function (t) {
+    return h('div', { class: 'score', style: 'background:' + t.color }, h('span', null, t.icon + ' ' + t.name + (t.i === S.me.team ? ' (tú)' : '')), h('span', null, (gained && gained[t.i] ? FF.plus(gained[t.i]) + ' · ' : '') + t.score));
+  });
+}
+function guessBox(memoKey, label, send, disabled) {
+  var input = h('input', { id: 'guess', 'data-mk': memoKey, maxlength: 40, placeholder: label, autocomplete: 'off', autocapitalize: 'off', enterkeyhint: 'send', value: memo[memoKey] || '', disabled: disabled, oninput: function () { memo[memoKey] = input.value; } });
+  var res = h('div', { class: 'center res', style: 'font-weight:800;min-height:1.4rem' });
+  var form = h('form', { class: 'composer', onsubmit: function (ev) {
+    ev.preventDefault();
+    var text = input.value.trim(); if (!text) return;
+    send(text).then(function (r) {
+      if (input.value.trim() === text) { memo[memoKey] = ''; input.value = ''; } // no borra lo que ya estén escribiendo
+      res.textContent = r.verdict === 'yes' ? '🎉 ¡Correcto!' : r.verdict === 'close' ? '🔥 ¡Casi!' : '❌ No es';
+      if ($('app').classList.contains('typing')) toast(res.textContent);
+    }).catch(function () { });
+  } }, input, h('button', { class: 'pri big', disabled: disabled }, 'Enviar'), res);
+  return { el: form, res: res };
+}
+
+/* Lista de integrantes del celular de equipo: se puede cambiar en cualquier momento */
+function rosterEditor() {
+  var people = h('div', { class: 'people' });
+  var input = h('input', { id: 'newmember', maxlength: 16, placeholder: 'Agregar persona', autocomplete: 'off', enterkeyhint: 'done' });
+  var armed = null;
+  function upd() {
+    FF.clear(people);
+    (S.roster || []).forEach(function (p) {
+      people.appendChild(h('button', { type: 'button', class: armed === p.id ? 'warn' : '', onclick: function () {
+        if (armed !== p.id) { armed = p.id; upd(); return; }
+        armed = null; quiet(act({ type: 'roster', remove: p.id }));
+      } }, armed === p.id ? '¿Quitar a ' + p.name + '?' : p.emoji + ' ' + p.name + ' ✕'));
+    });
+    if (!(S.roster || []).length) people.appendChild(h('span', { class: 'muted' }, 'No hay nadie: agreguen nombres.'));
+  }
+  upd();
+  var el = h('div', null, people, h('form', { class: 'add', onsubmit: function (ev) {
+    ev.preventDefault();
+    var v = input.value.trim(); if (!v) return;
+    act({ type: 'roster', name: v }).then(function () { input.value = ''; }).catch(function () { });
+  } }, input, h('button', { class: 'pri' }, '➕')));
+  return { el: el, update: upd };
+}
+var rosterBox = null;
+function closeRoster() { var el = $('roster'); if (el) el.remove(); rosterBox = null; }
+function openRoster() {
+  closeRoster(); rosterBox = rosterEditor();
+  document.body.appendChild(h('div', { id: 'roster' }, h('div', { class: 'card center' }, h('h2', null, 'Personas en este celular'), rosterBox.el,
+    h('div', { style: 'height:.6rem' }), h('button', { class: 'big', onclick: closeRoster }, 'Listo'))));
+}
+var WHY = { telefono: 'Lo que sigue es solo para ti.', trazo: '¡Te toca dibujar! Que nadie más mire la palabra.', mimica: '¡Te toca actuar! Que nadie más mire la palabra.', director: '¡Eres el titiritero! Que nadie más mire la escena.' };
+function handoff(g) {
+  var btn = h('button', { class: 'ok big', id: 'got-phone', onclick: function () {
+    btn.disabled = true; act({ type: 'ready', key: g.turn.key }).catch(function () { btn.disabled = false; });
+  } }, '✋ Ya lo tengo');
+  return { el: [h('div', { class: 'handoff in' }, h('div', { class: 'emo' }, g.turn.emoji), h('p', null, 'Pásale el celular a'),
+    h('div', { class: 'who-next' }, g.turn.name), h('p', null, WHY[g.type] || ''), btn)] };
+}
+
+function thieveNames(g) { return g.thieves.map(function (i) { return team(i).name; }).join(', '); }
+/* El equipo juez dice quién robó */
+function stealJudge(g, round) {
+  var pick = function (t) { quiet(act({ type: 'stole', team: t, n: round, wn: round })); };
+  return [card(h('h2', null, '🦝 ¿Quién la robó?'), h('p', { class: 'muted' }, 'La palabra es'), h('div', { class: 'huge' }, g.word))]
+    .concat(g.thieves.map(function (i) { var t = team(i); return h('button', { class: 'big choice', id: 'stole' + i, style: 'color:#fff;background:' + t.color, onclick: function () { pick(i); } }, '🦝 Robó ' + t.name); }),
+      [h('button', { class: 'big', id: 'stole-none', onclick: function () { pick(null); } }, 'Nadie')]);
+}
+var SCREENS = {
+  lobby: function () {
+    var mates = h('div', { class: 'mates' }), sw = h('div', { class: 'teams' + (S.teams.length > 4 ? ' many' : '') });
+    function upd() {
+      FF.clear(mates); FF.clear(sw);
+      S.players.filter(function (p) { return p.team === S.me.team; }).forEach(function (p) { mates.appendChild(h('div', null, p.emoji + ' ' + p.name + (p.on ? '' : ' 💤'))); });
+      S.teams.forEach(function (x) {
+        sw.appendChild(h('button', { class: x.i === S.me.team ? 'sel' : '', style: 'background:' + x.color, onclick: function () { quiet(act({ type: 'team', team: x.i })); } }, x.icon + ' ' + x.name));
+      });
+    }
+    upd();
+    var ren = h('button', { id: 'team-name', style: 'margin-top:.5rem;width:100%', onclick: function () {
+      var n = window.prompt('Nombre del equipo (máximo 18 letras)', team(S.me.team).name);
+      if (n && n.trim()) quiet(act({ type: 'teamName', name: n }));
+    } }, '✏️ Cambiar nombre del equipo');
+    if (S.me.shared) {
+      var ed = rosterEditor();
+      return { el: [card(h('h2', null, '📱 Celular de equipo'), h('p', { class: 'muted' }, 'Se van pasando el celular. Cuando toque, dice a quién.'), ed.el), card(h('b', null, 'Cambiar de equipo'), sw, ren)], update: function () { upd(); ed.update(); } };
+    }
+    return { el: [wait('🎉', '¡Ya estás dentro!', 'Mira la pantalla grande. Pronto empezamos.'), card(h('h2', null, 'Tu equipo'), mates), card(h('b', null, 'Cambiar de equipo'), sw, ren)], update: upd };
+  },
+  intro: function (g) {
+    return { el: [card(h('div', { class: 'emo' }, g.icon), h('h2', null, g.title), g.how.map(function (x, i) { return h('p', { style: 'margin-top:.5rem' }, (i + 1) + '. ' + x); }).reduce(function (d, p) { d.appendChild(p); return d; }, h('div', { style: 'text-align:left' }))), g.secret ? card(h('b', null, '🤫 Cada quien tiene una misión secreta en su celular')) : null].filter(Boolean) };
+  },
+  end: function (g) { var el = card(h('h2', null, '🏁 Terminó ' + g.title), g.note ? h('p', null, g.note) : null); scores(g.gained).forEach(function (x) { el.appendChild(x); }); return { el: [el] }; },
+  podium: function () {
+    var best = Math.max.apply(null, S.teams.map(function (t) { return t.score; }));
+    var won = team(S.me.team).score === best;
+    var el = card(h('div', { class: 'emo' }, won ? '🏆' : '👏'), h('h2', null, won ? '¡Tu equipo ganó!' : '¡Gran partida!'));
+    scores().forEach(function (x) { el.appendChild(x); });
+    if (won) FF.confetti(70);
+    return { el: [el] };
+  },
+
+  mision: function (g) {
+    var tm = team(g.team);
+    var what = card(h('div', { class: 'muted' }, g.emoji + ' ' + g.name + ' (' + tm.name + ') dice que cumplió:'), h('b', { style: 'font-size:1.2rem' }, '“' + g.text + '”'));
+    if (g.result) return { el: [what, card(h('h2', null, g.result.ok ? '✅ ¡Cumplida! +' + g.result.pts : '❌ No le creyeron'), h('p', null, 'Sí ' + g.result.yes + ' · No ' + g.result.no))] };
+    if (g.who === 'mira') return { el: [what, wait('🤞', 'Votan los otros equipos', '')] };
+    var choose = function (yes, label, id, color) {
+      return h('button', { class: 'big', id: id, style: 'min-height:5rem;font-size:1.6rem;color:#fff;background:' + color + (g.mine === !yes ? ';opacity:.35' : ''), onclick: function () { quiet(act({ type: 'vote', ci: g.ci, yes: yes })); } }, (g.mine === yes ? '✔ ' : '') + label);
+    };
+    return { el: [what, card(h('h2', null, '¿La cumplió?'), S.me.shared ? h('p', { class: 'muted' }, 'Decidan entre todos: vale por ' + S.roster.length + '.') : null),
+      h('div', { class: 'row' }, choose(true, '👍 Sí', 'yes', '#149a5c'), choose(false, '👎 No', 'no', '#e8304f'))] };
+  },
+
+  telefono: function (g) {
+    if (g.phase === 'reveal') return { el: [wait('📺', 'Mira la pantalla', 'Así fue cambiando una frase de ' + team(g.team).name + '.')] };
+    if (g.phase === 'verdict') return { el: [verdictCard(g)] };
+    if (g.phase === 'vote') {
+      var ends = card(h('div', { class: 'muted' }, 'La frase era'), h('b', { style: 'font-size:1.2rem' }, '“' + g.phrase + '”'), h('div', { class: 'muted', style: 'margin-top:.5rem' }, 'Al final entendieron'), h('b', { style: 'font-size:1.2rem' }, '“' + g.guess + '”'));
+      if (g.who === 'mira') return { el: [ends, wait('🤞', 'Votan los otros equipos', '')] };
+      var choose = function (yes, label, id, color) {
+        return h('button', { class: 'big', id: id, style: 'min-height:5rem;font-size:1.6rem;color:#fff;background:' + color + (g.mine === !yes ? ';opacity:.35' : ''), onclick: function () { quiet(act({ type: 'vote', ci: g.ci, yes: yes })); } }, (g.mine === yes ? '✔ ' : '') + label);
+      };
+      return { el: [ends, card(h('h2', null, '¿La tuvo bien?'), S.me.shared ? h('p', { class: 'muted' }, 'Decidan entre todos: vale por ' + S.roster.length + '.') : null),
+        h('div', { class: 'row' }, choose(true, '👍 Sí', 'yes', '#149a5c'), choose(false, '👎 No', 'no', '#e8304f'))] };
+    }
+    var t = g.task;
+    if (!t) return { el: [g.alone ? wait('👀', 'Tu equipo tiene una sola persona', 'En este juego no dibujan: miren y voten al final.') : wait('👀', 'Ahora no te toca', 'Espera a los demás…')] };
+    if (t.done) return { el: [wait('✅', '¡Enviado!', 'Espera a los demás…')] };
+    var as = turnPid();
+    var send = function (text) { return act({ type: 'submit', key: t.key, text: text, as: as }); };
+    if (t.kind === 'draw') {
+      var pad = makePad(t.key, function (r) { if (ref) FF.paint(ref, r.prompt); });
+      var btn = h('button', { class: 'ok big', id: 'send', onclick: function () { btn.disabled = true; pad.flush().then(function () { return send(); }).catch(function () { btn.disabled = false; }); } }, '✅ Listo, enviar');
+      var ref = null;
+      if (t.text) return { el: [h('div', { class: 'card center' }, h('div', { class: 'muted' }, 'Dibuja esto:'), h('b', { style: 'font-size:1.25rem' }, t.text)), pad.el, btn] };
+      // del tercer paso en adelante: solo el dibujo anterior, y se agranda al tocarlo
+      ref = FF.picture([], 600);
+      var box = h('div', { class: 'card center ref', onclick: function () {
+        var big = FF.picture([], 900); big.getContext('2d').drawImage(ref, 0, 0, big.width, big.height);
+        document.body.appendChild(h('div', { id: 'zoomref', onclick: function () { this.remove(); } }, big, h('div', null, 'Toca para volver a dibujar')));
+      } }, h('div', { class: 'muted' }, 'Dibuja lo mismo (toca para agrandar)'), ref);
+      return { el: [box, pad.el, btn] };
+    }
+    var draftT = null, key = 'tel' + t.key;
+    var input = h('textarea', { id: 'text', 'data-mk': key, rows: t.kind === 'write' ? 2 : 3, maxlength: 100, placeholder: t.kind === 'write' ? 'O escribe la tuya: 2 o 3 palabras' : '¿Qué es este dibujo?', oninput: function () {
+      memo[key] = input.value; clearTimeout(draftT);
+      draftT = setTimeout(function () { FF.post('/api/act', { token: token, type: 'draft', key: t.key, text: input.value, as: as }).catch(function () { }); }, 350);
+    } });
+    input.value = memo[key] !== undefined ? memo[key] : (t.draft || '');
+    var out = [];
+    if (t.kind === 'describe') {
+      var pic = FF.picture([], 600);
+      quiet(act({ type: 'getCanvas', key: t.key }).then(function (r) { FF.paint(pic, r.prompt); }));
+      out.push(h('div', { class: 'card ctx picbox' }, h('div', { class: 'center' }, h('b', null, 'Eres el último: ¿qué es?')), pic));
+    } else {
+      var head = card(h('h2', null, '✏️ Escoge una frase'), h('p', { class: 'muted' }, 'De 2 o 3 palabras (el, la, un, de… no cuentan)'));
+      head.classList.add('ctx'); out.push(head);
+      out.push(h('div', { class: 'ideas extra' }, (t.ideas || []).map(function (x) { return h('button', { type: 'button', class: 'idea', onclick: function () { input.value = x; input.dispatchEvent(new Event('input')); } }, x); })));
+    }
+    var b = h('button', { class: 'ok big', id: 'send', onclick: function () { if (!input.value.trim()) return toast('Escoge o escribe una frase'); b.disabled = true; clearTimeout(draftT); send(input.value).catch(function () { b.disabled = false; }); } }, '✅ Enviar');
+    out.push(h('div', { class: 'composer' }, input, b));
+    return { el: out };
+  },
+
+  trazo: function (g) {
+    var tm = team(g.team), who = g.drawer.emoji + ' ' + g.drawer.name;
+    if (g.phase === 'result') return { el: [card(h('div', { class: 'muted' }, 'Era'), h('div', { class: 'huge' }, g.word), h('p', null, g.result ? (g.result.steal ? '¡Robo! ' : '¡Bien! ') + g.result.name + ' +' + g.result.pts : 'Nadie adivinó'))] };
+    if (g.isDrawer) {
+      if (g.phase === 'pick') return { el: [card(h('h2', null, '🎨 ¡Te toca dibujar!'), h('p', { class: 'muted' }, 'Escoge una palabra'))].concat(g.choices.map(function (w, i) { return h('button', { class: 'pri big choice', onclick: function () { quiet(act({ type: 'choose', i: i })); } }, w); })) };
+      if (g.phase === 'steal') return { el: [wait('⏳', 'Se acabó el tiempo', 'Los otros equipos intentan robar.' + (g.word ? ' La palabra era ' + g.word : ''))] };
+      var pad = makePad(g.key);
+      var word = h('div', { class: 'card center' }, h('span', { class: 'muted' }, 'Dibuja: '), h('b', { style: 'font-size:1.4rem' }, g.word));
+      return { el: [word, pad.el] };
+    }
+    if (g.judging) {
+      if (g.phase === 'steal') return { el: stealJudge(g, g.n - 1) };
+      var ok = h('button', { class: 'ok big', id: 'got', style: 'min-height:6rem;font-size:1.7rem', onclick: function () { ok.disabled = true; act({ type: 'got', n: g.n - 1 }).catch(function () { ok.disabled = false; }); } }, '✅ Adivinaron');
+      return { el: [card(h('p', { class: 'muted' }, tm.name + ' adivina en voz alta. La palabra es'), h('div', { class: 'huge' }, g.word), h('p', { class: 'muted' }, 'Toca solo si la dicen.')), ok] };
+    }
+    if (g.aloud && g.phase === 'steal') {
+      var thief = g.thieves.indexOf(S.me.team) >= 0;
+      return { el: [thief ? wait('🦝', '¡Roben en voz alta!', 'Digan qué dibujó ' + tm.name + '. ' + team(g.judge).name + ' aprueba.') : wait('👀', 'Intento de robo', thieveNames(g) + ' puede robar.')] };
+    }
+    var canGuess = g.who !== 'mira' && (g.phase === 'draw' || (g.phase === 'steal' && g.team !== S.me.team));
+    if (g.phase === 'pick') return { el: [wait('🤔', who, 'está escogiendo qué dibujar (' + tm.name + ')')] };
+    var info = card(h('h2', null, g.phase === 'steal' ? '🦝 ¡A robar!' : 'Dibuja ' + who), h('p', { class: 'muted' }, g.blanks ? 'Letras: ' + g.blanks.join(' + ') : ''));
+    info.classList.add('ctx');
+    if (g.aloud && g.phase === 'draw' && g.team === S.me.team) return { el: [info, wait('🗣️', '¡Adivinen en voz alta!', 'Sin mirar el celular de ' + g.drawer.name + '.')] };
+    if (!canGuess) return { el: [info, wait('👀', 'Mira la pantalla', g.phase === 'steal' ? 'Se te acabó el tiempo.' : 'Ahora adivina ' + tm.name + '.')] };
+    var box = guessBox('tra' + g.id + '.' + g.n, '¿Qué es?', function (text) { return act({ type: 'guess', text: text }); });
+    var feed = h('div', { class: 'feed card extra' });
+    function upd(gg) {
+      FF.clear(feed);
+      var mine = gg.feed.filter(function (f) { return f.team === S.me.team; }).slice(-5).reverse();
+      mine.forEach(function (f) { feed.appendChild(h('div', null, f.emoji + ' ' + f.name + ': ' + f.text)); });
+      feed.style.display = mine.length ? '' : 'none';
+    }
+    upd(g);
+    return { el: [info, box.el, feed], update: upd };
+  },
+
+  sabe: function (g) {
+    var colors = ['#e8304f', '#1683e0', '#e08600', '#149a5c'], sh = ['▲', '◆', '●', '■'];
+    var x = g.mult[S.me.team], run = g.streak[S.me.team];
+    var head = card(h('div', { class: 'muted' }, 'Pregunta ' + (g.n + 1) + ' de ' + g.total + (run ? ' · 🔥 Racha ' + run + (x > 1 ? ' · x' + x : '') : '')), h('b', { style: 'font-size:1.2rem' }, g.q));
+    var opts = g.options.map(function (o, i) {
+      var mark = '', style = 'background:' + colors[i];
+      if (g.phase === 'r') { if (i === g.right) mark = ' ✅'; else { style += ';opacity:.35'; if (g.mine === i) mark = ' ❌'; } }
+      else if (g.mine !== null) { if (g.mine !== i) style += ';opacity:.35'; else mark = ' 👈'; }
+      var gone = g.phase === 'q' && (g.hidden || []).indexOf(i) >= 0; // 50/50
+      if (gone) style += ';opacity:.2';
+      return h('button', { class: 'opt', style: style, disabled: gone, onclick: function () { if (g.phase === 'q' && g.mine === null) quiet(act({ type: 'answer', n: g.n, i: i, dbl: doubleOn(g) })); } }, gone ? '—' : sh[i] + '  ' + o + mark);
+    });
+    var foot = null;
+    if (g.phase === 'r') foot = card(h('h2', null, g.mine === g.right ? '🎉 ¡Muy bien!' : g.mine === null ? '⌛ Sin respuesta' : '😅 Casi', g.dbl && g.dbl.on ? (g.mine === g.right ? ' 🎲 x2' : ' 🎲 −50') : ''), h('p', null, 'Tu equipo: ' + FF.plus(g.gain[S.me.team]) + (x > 1 ? ' (🔥 x' + x + ')' : run === 1 ? ' · una más y van con x1.5' : '')));
+    else if (g.mine !== null) foot = card('Respuesta enviada ✔' + (g.dbl && g.dbl.on ? ' · 🎲 Doble o nada' : ''));
+    return { el: [head].concat(opts, foot ? [foot] : []) };
+  },
+
+  quien: function (g) {
+    var solved = g.solved[S.me.team];
+    var head = card(h('div', { class: 'muted' }, g.n + 1 + ' de ' + g.total + ' · ' + g.cat), h('h2', null, '🕵️ ¿Quién soy?'),
+      g.clues.map(function (c) { return h('div', { class: 'clue' }, c); }).reduce(function (d, x) { d.appendChild(x); return d; }, h('div', { style: 'text-align:left' })));
+    if (g.phase === 'r') return { el: [card(h('div', { class: 'muted' }, 'La respuesta era'), h('div', { class: 'huge' }, g.answer), h('p', null, solved ? 'Tu equipo ganó +' + solved.pts : 'Tu equipo no la adivinó'))] };
+    if (solved) return { el: [head, wait('🎉', '¡Tu equipo adivinó!', '+' + solved.pts + ' puntos. Shhh, no lo digas.')] };
+    var box = guessBox('qui' + g.id + '.' + g.n, 'Soy…', function (text) { return act({ type: 'guess', n: S.game.n, k: S.game.k, text: text }); });
+    var button = box.el.querySelector('button'), list = head.lastChild;
+    function upd(gg) {
+      FF.clear(list);
+      gg.clues.forEach(function (c) { list.appendChild(h('div', { class: 'clue' }, c)); });
+      if (gg.early) list.appendChild(h('div', { class: 'clue', style: 'color:#7b3fe4' }, '💡 Solo ustedes: ' + gg.early));
+      button.disabled = !!gg.myUsed;
+      box.res.textContent = gg.myUsed ? '❌ ' + gg.myUsed.name + ' probó “' + gg.myUsed.text + '”. Esperen la otra pista.' : 'Un intento por equipo en cada pista. Vale ' + gg.pts + ' puntos.';
+    }
+    upd(g);
+    head.classList.add('ctx');
+    return { el: [head, box.el], update: function (gg) { upd(gg); head.scrollTop = head.scrollHeight; } };
+  },
+
+  mimica: function (g) {
+    var tit = g.type === 'director'; // El titiritero: mismo juego, moviendo a los compañeros
+    if (g.empty) return { el: [wait('👀', 'Mira la pantalla', '')] };
+    var tm = team(g.team), who = g.actor.emoji + ' ' + g.actor.name;
+    if (g.phase === 'result') return { el: [card(h('h2', null, tm.name + ': ' + g.got.length + ' adivinadas'), h('p', null, g.got.join(', ') || '—'), g.stolen ? h('p', null, '🦝 ' + team(g.stolen.team).name + ' robó “' + g.stolen.w + '”') : null)] };
+    if (g.phase === 'steal') {
+      if (g.judging) return { el: stealJudge(g, g.wn) };
+      return { el: [g.thieves.indexOf(S.me.team) >= 0 ? wait('🦝', '¡Roben en voz alta!', (tit ? 'Digan qué escena armó ' : 'Digan qué estaba actuando ') + who + '. ' + team(g.judge).name + ' aprueba.') : wait('👀', 'Intento de robo', thieveNames(g) + ' puede robar.')] };
+    }
+    if (g.isActor) {
+      if (g.phase === 'ready') return { el: [tit ? wait('🎪', '¡Eres el titiritero!', 'Tus compañeros se ponen de pie. Los mueves con las manos, con cuidado y sin hablar ni actuar tú.') : wait('🎭', '¡Te toca actuar!', 'Párate frente a tu equipo. No puedes hablar ni hacer sonidos.'), h('button', { class: 'pri big', id: 'begin', onclick: function () { quiet(act({ type: 'begin' })); } }, '▶ Empezar')] };
+      return { el: [card(h('div', { class: 'muted' }, tit ? 'Arma esta escena sin hablar' : 'Actúa (sin hablar)'), h('div', { class: 'huge', style: 'padding:' + (tit ? '.5rem' : '1.5rem') + ' 0' }, g.word), tit ? h('div', { class: 'roles' }, g.roles.map(function (r, i) { return h('div', null, h('b', null, '🧍 Títere ' + (i + 1)), r); })) : null, h('p', { class: 'muted' }, g.hostJudge ? 'Juzga el anfitrión en la TV.' : team(g.judge).name + ' marca si tu equipo adivina o si pasan.'))] };
+    }
+    if (g.judging) {
+      var send = function (type, btn) { btn.disabled = true; act({ type: type, wn: g.wn }).catch(function () { btn.disabled = false; }); };
+      var got = h('button', { class: 'ok big', id: 'got', style: 'min-height:6rem;font-size:1.7rem', onclick: function () { send('got', got); } }, '✅ Adivinaron');
+      var pass = h('button', { class: 'big', id: 'pass', onclick: function () { send('pass', pass); } }, '⏭ Pasar');
+      return { el: [card(h('div', { class: 'muted' }, who + (tit ? ' mueve los hilos de ' : ' actúa para ') + tm.name), h('div', { class: 'huge', style: 'padding:.6rem 0' }, g.word)), got, pass] };
+    }
+    if (g.phase === 'ready') return { el: [tit && g.team === S.me.team ? wait('🎪', '¡A ponerse de pie!', who + ' los va a mover como títeres. Déjense llevar.') : wait(tit ? '🎪' : '🎭', who, tit ? 'va a mover a ' + tm.name + ' como títeres' : 'va a actuar para ' + tm.name)] };
+    if (g.team === S.me.team) return { el: [wait('🗣️', '¡Adivinen en voz alta!', tit ? 'Esta escena usa ' + g.puppets + (g.puppets > 1 ? ' títeres' : ' títere') + '. Los títeres también adivinan.' : who + ' está actuando')] };
+    return { el: [wait('👀', 'Turno de ' + tm.name, 'Solo mira y disfruta. No soplen.')] };
+  },
+
+  cuatro: function (g) {
+    if (g.empty) return { el: [wait('👀', 'Mira la pantalla', '')] };
+    var solved = g.solved[S.me.team];
+    var tiles = h('div', { class: 'four' }, g.e.map(function (x) { return h('div', null, x); }));
+    if (g.phase === 'r') return { el: [card(tiles, h('div', { class: 'muted' }, 'La palabra era'), h('div', { class: 'huge' }, g.word), h('p', null, solved ? '🎉 Tu equipo ganó +' + solved.pts : 'Tu equipo no la adivinó'))] };
+    if (solved) return { el: [card(tiles), wait('🎉', '¡Tu equipo adivinó!', solved.name + ' ganó +' + solved.pts + '. Shhh, no lo digan: los demás siguen pensando.')] };
+    var blanks = h('div', { class: 'blanks' }), info = h('div', { class: 'muted' });
+    var head = card(h('div', { class: 'muted' }, (g.n + 1) + ' de ' + g.total + ' · ¿Qué palabra las une?'), tiles, blanks, info);
+    head.classList.add('ctx');
+    var box = guessBox('cua' + g.id + '.' + g.n, 'La palabra es…', function (text) { return act({ type: 'guess', n: g.n, text: text }); });
+    function upd(gg) { blanks.textContent = FF.blanks(gg.blanks, gg.first); info.textContent = gg.blanks.join(' + ') + ' letras' + (gg.first ? ' · empieza por ' + gg.first.toUpperCase() : ''); }
+    upd(g);
+    return { el: [head, box.el], update: upd };
+  },
+
+};
+
+/* ---------- Misión secreta ---------- */
+/* El texto se pide solo al tocar y se borra al cerrar: nunca llega en el estado */
+var secretBox = null;
+function closeSecret() { if (secretBox) secretBox.remove(); secretBox = null; }
+function openSecret() {
+  closeSecret();
+  if (document.activeElement) document.activeElement.blur();
+  var card = h('div', { class: 'card' });
+  var box = secretBox = h('div', { id: 'secret' }, card);
+  function show() {
+    FF.clear(card); card.appendChild(h('h2', null, '🤫 Misión secreta'));
+    Array.prototype.forEach.call(arguments, function (e) { if (e) card.appendChild(e); });
+    card.appendChild(h('button', { class: 'alt', id: 'mis-close', onclick: closeSecret }, 'Cerrar'));
+  }
+  function ask(pid, claim) {
+    act({ type: 'mision', pid: pid, claim: claim }).then(function (r) {
+      if (secretBox !== box) return; // ya la cerró
+      show(h('div', { class: 'mtext', id: 'mis-text' }, r.text),
+        h('p', { class: 'muted' }, r.claimed ? 'Marcada como cumplida. Al final de la noche los otros equipos votan.' : 'Que no se note. Márcala cuando la logres.'),
+        h('button', { class: r.claimed ? 'big' : 'ok big', id: 'mis-claim', onclick: function () { ask(pid, !r.claimed); } }, r.claimed ? '↩️ Todavía no (deshacer)' : '✅ ¡La cumplí!'));
+    }).catch(function () { });
+  }
+  function names() {
+    show(h('p', { class: 'muted' }, 'Toca tu nombre'), h('div', { class: 'people', style: 'justify-content:center' }, S.roster.map(function (p) {
+      return h('button', { onclick: function () {
+        show(h('div', { class: 'huge' }, p.emoji + ' ' + p.name), h('b', null, '¿Nadie más está mirando?'),
+          h('button', { class: 'pri big', id: 'mis-see', onclick: function () { ask(p.id); } }, '👀 Solo yo, mostrar'),
+          h('button', { onclick: names }, '⬅ Volver'));
+      } }, p.emoji + ' ' + p.name);
+    })));
+  }
+  if (S.me.shared) names();
+  else show(h('p', { class: 'muted' }, 'Que nadie más mire tu pantalla.'), h('button', { class: 'pri big', id: 'mis-see', onclick: function () { ask(); } }, '👀 Tocar para ver'));
+  document.body.appendChild(box);
+}
+
+/* Robar puntos y La venganza */
+SCREENS.director = SCREENS.mimica;
+SCREENS.robar = SCREENS.venganza = function (g) {
+  if (g.empty) return { el: [wait('👀', 'Mira la pantalla', '')] };
+  var tm = team(g.team), mine = g.team === S.me.team, r = g.result;
+  var reto = h('div', { class: 'huge', style: 'font-size:1.7rem;padding:.6rem 0' }, g.reto);
+  var stake = g.pair ? team(g.pair[0]).name + ' retan a ' + team(g.pair[1]).name + ' por ' + g.stake + ' puntos' + (g.n > 1 ? ' (desempate)' : '') : 'Si lo logran, roban 250 puntos';
+  var shield = g.shield ? h('p', { class: 'muted', style: 'margin-top:.4rem' }, '🛡️ Tu equipo tiene escudo: si les roban, salva la mitad.') : null;
+  var send = function (data, b) { data.n = g.n; b.disabled = true; act(data).catch(function () { b.disabled = false; }); };
+  if (g.phase === 'result') return { el: [card(h('div', { class: 'emo' }, r.blocked ? '🛡️' : r.ok ? '✅' : '❌'), h('h2', null, tm.name + (r.ok ? ' lo lograron' : ' no lo lograron')),
+    h('p', null, r.from !== undefined ? team(g.pair ? g.pair[0] : g.team).name + ' les quitan ' + r.amt + ' puntos a ' + team(r.from).name + '.' + (r.blocked ? ' El escudo salvó la mitad.' : '') : r.won !== undefined ? team(r.won).name + ' se defendieron.' : r.tie ? (r.done ? 'Empate: todo queda igual.' : 'Empate: ¡va una ronda más!') : ''))] };
+  if (g.phase === 'choose') {
+    if (!mine) return { el: [wait('😬', tm.name + ' van a robar', 'Están escogiendo a quién quitarle 250 puntos.'), shield ? card(shield) : null].filter(Boolean) };
+    return { el: [card(h('h2', null, '✅ ¡Lo lograron!'), h('p', null, '¿A quién le roban 250 puntos?'))].concat(g.victims.map(function (i) {
+      var t = team(i), b = h('button', { class: 'big choice', id: 'rob' + i, style: 'color:#fff;background:' + t.color, onclick: function () { send({ type: 'rob', team: i }, b); } }, t.icon + ' ' + t.name + ' · ' + t.score);
+      return b;
+    })) };
+  }
+  if (g.judging) {
+    var yes = h('button', { class: 'ok big', id: 'got', style: 'min-height:6rem;font-size:1.7rem', onclick: function () { send({ type: 'fallo', ok: true }, yes); } }, '✅ Lo lograron');
+    var no = h('button', { class: 'big', id: 'pass', style: 'min-height:4rem', onclick: function () { send({ type: 'fallo', ok: false }, no); } }, '❌ No');
+    return { el: [card(h('p', { class: 'muted' }, g.phase === 'call' ? '⏰ ¡Tiempo! ¿Lo lograron ' + tm.name + '?' : 'Reto de ' + tm.name), reto), yes, no] };
+  }
+  if (g.phase === 'call') return { el: [wait('⏰', '¡Tiempo!', g.hostJudge ? 'Decide el anfitrión en la TV.' : 'Deciden ' + team(g.judge).name + '.')] };
+  if (mine && g.phase === 'ready') {
+    var go = h('button', { class: 'pri big', id: 'begin', onclick: function () { send({ type: 'begin' }, go); } }, '▶ Empezar');
+    return { el: [card(h('h2', null, '⚔️ ¡Les toca!'), reto, h('p', null, 'En voz alta, en ' + g.s + ' segundos'), h('p', { class: 'muted' }, stake)), go] };
+  }
+  if (mine) return { el: [card(h('h2', null, '🗣️ ¡Ya!'), reto, h('p', { class: 'muted' }, stake))] };
+  return { el: [card(h('h2', null, '⚔️ Turno de ' + tm.name), reto, h('p', { class: 'muted' }, stake), g.phase === 'ready' && g.judge === S.me.team ? h('p', null, '⚖️ Ustedes deciden si lo logran.') : null, shield)] };
+};
+
+/* ---------- Comodines y Doble o nada ---------- */
+var CARDS = { cincuenta: '50/50', tiempo: '⏱️ +20 s', pista: '💡 Pista extra' };
+var cardKey = '', askCard = null, askT, dblFor = null; // askCard: comodín esperando el segundo toque
+function questionKey(g) { return g.id + '.' + g.n + '.' + (g.turn ? g.turn.pid : ''); }
+function doubleOn(g) { return !!(g.dbl && g.dbl.left > 0 && dblFor === questionKey(g)); }
+function paintCards() {
+  var g = S && S.game, list = (g && !g.handoff && g.cards) || [];
+  var canDouble = !!(g && g.dbl && g.phase === 'q' && g.mine === null && g.dbl.left > 0);
+  if (list.indexOf(askCard) < 0) askCard = null;
+  var key = JSON.stringify([list, askCard, canDouble && [doubleOn(g), g.dbl.left], g && g.n]);
+  if (key === cardKey) return; // sin redibujar en medio de un toque
+  cardKey = key;
+  var box = $('cards'); FF.clear(box);
+  if (canDouble) box.appendChild(h('button', { id: 'dbl', class: doubleOn(g) ? 'on' : '', 'aria-pressed': String(doubleOn(g)), onclick: function () { dblFor = doubleOn(S.game) ? null : questionKey(S.game); paintCards(); } },
+    doubleOn(g) ? '🎲 Vale x2 o −50' : '🎲 Doble o nada (' + g.dbl.left + ')'));
+  list.forEach(function (c) {
+    box.appendChild(h('button', { id: 'card-' + c, class: askCard === c ? 'warn' : '', onclick: function () {
+      clearTimeout(askT);
+      if (askCard !== c) { askCard = c; askT = setTimeout(function () { askCard = null; paintCards(); }, 4000); return paintCards(); }
+      askCard = null; paintCards(); quiet(act({ type: 'card', card: c }));
+    } }, askCard === c ? '¿Usar ' + CARDS[c] + '?' : CARDS[c]));
+  });
+}
+
+var WHO = { todos: 'Responde TODOS', equipo: 'Responde tu equipo', mira: 'Solo mira' };
+function render() {
+  var g = S.game, me = S.me, t = team(me.team);
+  var top = $('top'); FF.clear(top);
+  top.appendChild(h('div', { class: 'av', style: 'background:' + t.color }, me.emoji));
+  top.appendChild(h('div', { class: 'nm' }, me.shared ? t.name : me.name, h('div', { style: 'font-weight:500;font-size:.8rem' }, (me.shared ? 'Equipo' : t.name) + ' · ' + t.score + ' pts')));
+  if (me.shared) top.appendChild(h('button', { id: 'team-btn', 'aria-label': 'Personas en este celular', onclick: openRoster }, '👥 ' + S.roster.length));
+  if (S.mis && !(g && g.type === 'mision')) top.appendChild(h('button', { id: 'mis-btn', 'aria-label': 'Mi misión secreta', onclick: openSecret }, '🤫'));
+  else closeSecret();
+  top.appendChild(h('div', { id: 'clock' }));
+  tick();
+  if (rosterBox) rosterBox.update();
+  // cambió la persona: empieza con las herramientas de dibujo por defecto
+  var turnId = g && g.turn ? g.turn.pid : null;
+  if (turnId && turnId !== lastTurn) { lastTurn = turnId; tool.c = '#1b1b2f'; tool.w = 1; tool.e = false; tool.s = null; tool.f = false; if (navigator.vibrate) navigator.vibrate(120); closeRoster(); closeSecret(); }
+  var wb = $('whoBar'); FF.clear(wb);
+  if (g && g.who && g.phase !== 'intro' && g.phase !== 'end') {
+    var label = WHO[g.who];
+    if (g.isDrawer && g.phase !== 'steal' && g.phase !== 'result') label = '¡Dibujas tú!';
+    if (g.isActor && g.phase !== 'result') label = g.type === 'director' ? '¡Eres el titiritero!' : '¡Actúas tú!';
+    if (g.judging) label = '⚖️ Aprueban ustedes';
+    else if (g.reto && g.who === 'equipo') label = '⚔️ ¡Les toca!';
+    if (g.turn && !g.handoff) label = g.judging ? '⚖️ ' + g.turn.name + ': juzga' : g.isDrawer && g.phase !== 'steal' && g.phase !== 'result' ? '📱 ' + g.turn.name + ': ¡dibujas!' : g.isActor && g.phase !== 'result' ? '📱 ' + g.turn.name + (g.type === 'director' ? ': titiritero' : ': ¡actúas!') : g.phase === 'vote' ? '📱 Decidan entre todos' : '📱 Lo tiene ' + g.turn.name;
+    if (!g.handoff) wb.appendChild(h('span', { class: 'who ' + (g.isDrawer || g.isActor ? 'equipo' : g.who) }, label));
+  }
+  if (g && g.thieves && g.phase !== 'result' && g.phase !== 'end') {
+    wb.appendChild(h('div', { class: 'judgeline' }, (g.hostJudge ? '⚖️ Aprueba: el anfitrión' : '⚖️ Aprueba: ' + (g.judge === me.team ? 'tu equipo' : team(g.judge).name)) +
+      (g.thieves.length && !g.hostJudge ? ' · 🦝 Roban: ' + thieveNames(g) : '')));
+  }
+  $('pause').style.display = S.paused ? 'flex' : 'none';
+  paintCards();
+
+  var name = !g ? 'lobby' : (g.phase === 'intro' || g.phase === 'end' || g.phase === 'podium') ? g.phase : g.type;
+  var key = [name, me.team, S.teams.length];
+  if (g) key.push(g.id, g.phase, g.who, g.handoff, g.turn && g.turn.pid, g.turn && g.turn.key, g.empty, g.aloud);
+  if (g && g.phase === 'vote' && me.shared) key.push(S.roster.length);
+  if (g && SCREENS[g.type] && name === g.type) {
+    key.push(g.n, g.ci, g.type === 'quien' ? 0 : g.k, g.step, g.wn, g.isActor, g.isDrawer, g.judging, g.judge, g.hostJudge, String(g.thieves), g.mine, g.team, g.drawer && g.drawer.id, g.actor && g.actor.id,
+      String(g.hidden), g.task && [g.task.key, g.task.done], g.solved && g.solved[me.team] ? 1 : 0);
+  }
+  key = JSON.stringify(key);
+  if (key === curKey) { if (updater) updater(g); return; }
+  curKey = key; updater = null;
+  if ($('zoomref')) $('zoomref').remove();
+  fitters = [];
+  var focused = isField(document.activeElement) ? document.activeElement.getAttribute('data-mk') : null;
+  var out = g && g.handoff ? handoff(g) : SCREENS[name](g);
+  var scr = $('screen'); FF.clear(scr);
+  out.el.forEach(function (e) { scr.appendChild(e); });
+  updater = out.update || null;
+  $('app').classList.toggle('fit', !!scr.querySelector('.pad'));
+  scr.classList.toggle('withpic', !!scr.querySelector('.picbox'));
+  refit();
+  window.scrollTo(0, 0);
+  var again = focused && scr.querySelector('[data-mk="' + focused + '"]');
+  if (again) again.focus(); else if (!isField(document.activeElement)) setTyping(false);
+}
+var countdown = FF.countdown();
+function busy() {
+  var g = S && S.game;
+  if (!g || S.paused || g.handoff || g.who === 'mira' || ['intro', 'r', 'result', 'verdict', 'reveal', 'end', 'podium'].indexOf(g.phase) >= 0) return false;
+  if (g.task) return !g.task.done;
+  if (g.type === 'sabe') return g.mine === null;
+  return true;
+}
+function tick() {
+  var r = S && FF.remaining(S.timer);
+  countdown(r === undefined ? null : r, busy());
+  var el = $('clock'); if (!el) return;
+  if (r === null || r === undefined) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  var s = Math.ceil(r / 1000);
+  el.textContent = s >= 60 ? Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) : s;
+  el.className = s <= 5 ? 'low' : '';
+}
+setInterval(tick, 200);
+start();
+</script>
+</body>
+</html>

@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;900&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+/* alto útil en teléfono: viewport real (dvh, vh de respaldo) menos zonas seguras. --hoja = lo que queda sobre la barra de pestañas (48 px + 8 de aire) */
+:root{--vvh:100vh;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+@supports (height:100dvh){:root{--vvh:100dvh}}
+:root{--hoja:calc(var(--vvh) - 56px - var(--sat) - var(--sab))}
 /* Motor Forja — kit de interfaz (tema base, botones, dock, modal, toasts, cortinas, lobby, pestañas móviles, error). Los juegos lo sobrescriben en su style.css */
 :root{--ink:#f6ead2;--ink2:#cdb995;--gold:#f0c46a;--gold2:#b8872f;--ember:#ff7a3c;--panel:rgba(26,17,14,.84);--panel2:rgba(46,29,22,.92);--line:rgba(240,196,106,.42);--bad:#e8695a;--ok:#86dc92;--fh:'Cinzel','Cinzel Decorative',Georgia,serif;--fd:'Cinzel Decorative','Cinzel',Georgia,serif;--fb:'Alegreya Sans','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -208,8 +212,8 @@ body[data-tab=log] #logPanel:not(.hidden){display:flex!important}
 #banner .s{font-size:12.5px}
 #tools{right:6px;top:74px}
 #actions{bottom:56px;max-width:96vw}
-#dock{width:calc(100vw - 12px);left:6px;bottom:56px;transform:none;animation:none;max-height:56vh;overflow:auto;padding:10px 12px}
-#dock .opts{max-height:34vh}
+#dock{width:calc(100vw - 12px);left:6px;bottom:56px;transform:none;animation:none;max-height:calc(var(--hoja) - 8px);overflow:auto;padding:10px 12px}
+#dock .opts{max-height:none}
 #minPill{bottom:60px}
 #netWait{top:118px;width:calc(100vw - 12px);flex-wrap:wrap;justify-content:center}
 #netBadge{bottom:104px}
@@ -221,7 +225,7 @@ body[data-tab=log] #logPanel:not(.hidden){display:flex!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 /* panel de crónica y paneles con clase .tabpanel: en teléfono vertical se muestran como hoja inferior según la pestaña activa */
 @media (max-width:700px){
-  #logPanel,.tabpanel{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:58vh!important;max-height:58vh;z-index:30;display:none!important;overflow:auto;border-radius:16px 16px 0 0}
+  #logPanel,.tabpanel{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:auto!important;max-height:var(--hoja);z-index:30;display:none!important;overflow:auto;border-radius:16px 16px 0 0}
   body[data-tab=log] #logPanel:not(.hidden){display:flex!important}
 }
 @media (max-width:520px){.mbox{min-width:0;width:calc(100vw - 16px);padding:16px 14px}}
@@ -344,10 +348,10 @@ body.nol #leftbar,body.nor #rightbar{display:none!important}
   #leftbar>*:not(.rz),#rightbar>*:not(#decision):not(.rz),#bottombar>*{display:none!important}
   .rz{display:none!important}
   #topbar{padding:4px 8px;min-height:44px;gap:6px}.ttitle{display:none}
-  body[data-tab=players] #leftbar>*:not(.rz){display:flex!important;flex-direction:column;gap:6px;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:58vh!important;z-index:30;overflow:auto;padding:8px;background:var(--frame);border:1px solid var(--trim);border-radius:16px 16px 0 0}
-  body[data-tab=log] #logPanel:not(.hidden),body[data-tab=sheet] #sheet:not(.hidden){display:flex!important;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:58vh!important;z-index:30;border-radius:16px 16px 0 0;overflow:auto}
-  body[data-tab=mine] #bottombar>*{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:48px!important;z-index:30;overflow-x:auto;background:var(--frame);padding:8px;border-radius:16px 16px 0 0}
-  #decision{position:fixed;left:0;right:0;bottom:48px;z-index:35;max-height:46vh;overflow:auto;padding:6px}
+  body[data-tab=players] #leftbar>*:not(.rz){display:flex!important;flex-direction:column;gap:6px;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:auto!important;max-height:var(--hoja)!important;z-index:30;overflow:auto;padding:8px;background:var(--frame);border:1px solid var(--trim);border-radius:16px 16px 0 0}
+  body[data-tab=log] #logPanel:not(.hidden),body[data-tab=sheet] #sheet:not(.hidden){display:flex!important;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:48px!important;width:auto!important;height:auto!important;max-height:var(--hoja)!important;z-index:30;border-radius:16px 16px 0 0;overflow:auto}
+  body[data-tab=mine] #bottombar>*{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:48px!important;z-index:30;max-height:var(--hoja);overflow:auto;background:var(--frame);padding:8px;border-radius:16px 16px 0 0}
+  #decision{position:fixed;left:0;right:0;bottom:calc(48px + var(--sab));z-index:35;max-height:var(--hoja);overflow:auto;overscroll-behavior:contain;padding:6px}
   #decision #dock{border-radius:14px 14px 0 0}
   #decision.collapsed #dock>*:not(.dh){display:none}
   #decision #dock .dh{cursor:pointer}
@@ -480,6 +484,20 @@ body.ctl .dtray{display:none}
 /* el minimapa reutiliza la clase .pick: anular el hover global (transform/transition de kit.css) que desplaza y escala los <g> SVG */
 .minimap .mmp.pick,.minimap .mmp.pick:hover{transform:none!important;transition:none;filter:none}
 .minimap .mmp.pick:hover .mmh{fill:rgba(255,211,106,.45)}.minimap .mmp.pick:hover circle{stroke-width:.22}
+/* teléfono: hojas, decisiones, modales y cajones miden contra el viewport real; solo hay scroll si el contenido no cabe */
+@media (max-width:899px){
+  #decision #dock{max-height:none;overflow:visible}
+  #modal .mbox{max-height:calc(var(--vvh) - 16px - var(--sat) - var(--sab))}
+  .drawer{max-height:calc(var(--hoja) - 54px)}
+  /* dos o más paneles en la misma pestaña: una sola hoja que los apila (antes quedaban uno encima del otro) */
+  body:not(.ctl)[data-tab=players] #leftbar:has(>:not(.rz)~:not(.rz)),body:not(.ctl)[data-tab=mine] #bottombar:has(>*~*){display:flex!important;flex-direction:column;gap:8px;position:fixed;left:0;right:0;bottom:calc(48px + var(--sab));width:auto;max-height:var(--hoja);overflow:auto;z-index:30;padding:8px;background:var(--frame);border:1px solid var(--trim);border-radius:16px 16px 0 0}
+  body:not(.ctl)[data-tab=players] #leftbar:has(>:not(.rz)~:not(.rz))>*:not(.rz),body:not(.ctl)[data-tab=mine] #bottombar:has(>*~*)>*{position:static!important;flex:none;width:auto!important;height:auto!important;max-height:none!important;overflow:visible;border-radius:var(--r)}
+}
+body.ctl #decision #dock{max-height:none;overflow:visible}
+/* la hoja de consulta abierta (Jugadores, Crónica, Mi hoja) queda por encima del panel de decisión, para que se lea completa; se cierra volviendo al tablero */
+@media (max-width:899px){
+  body:not(.ctl)[data-tab=players] #leftbar>*:not(.rz),body:not(.ctl)[data-tab=players] #leftbar:has(>:not(.rz)~:not(.rz)),body:not(.ctl)[data-tab=log] #logPanel,body:not(.ctl)[data-tab=sheet] #sheet{z-index:36!important}
+}
 
 /* Isla de Colonos — estilos del juego (tema madera-dorada del motor) */
 .fc{position:fixed;width:34px;height:48px;border-radius:7px;border:2px solid #f7ecc8;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.5);background:var(--c1);background-image:linear-gradient(160deg,rgba(255,255,255,.3),rgba(0,0,0,.2));z-index:31;will-change:transform}
@@ -635,10 +653,10 @@ details.pickList{margin-top:6px;font-size:12px;color:var(--ink2)}details.pickLis
   #actions{flex-direction:column;align-items:stretch;gap:10px;padding:8px}.handwrap{width:100%}.rbar.hand{flex-wrap:wrap;justify-content:center}.rbar.hand .rcard{flex:0 0 84px}
   .devslot{flex:none;width:100%}.abar.builds{width:100%}.abar.builds .abtn{flex:1;min-width:0}
   #leftcol{display:flex!important}
-  body[data-tab=players] #leftcol{display:flex!important;flex-direction:column;position:fixed!important;left:0!important;right:0!important;bottom:48px!important;height:58vh!important;z-index:30;overflow:auto;padding:8px;background:var(--frame);border:1px solid var(--trim);border-radius:16px 16px 0 0}
+  body[data-tab=players] #leftcol{display:flex!important;flex-direction:column;position:fixed!important;left:0!important;right:0!important;bottom:48px!important;height:auto!important;max-height:var(--hoja);z-index:30;overflow:auto;padding:8px;background:var(--frame);border:1px solid var(--trim);border-radius:16px 16px 0 0}
   body:not([data-tab=players]) #leftcol{display:none!important}
   #vpCap{top:6px;font-size:10px;padding:3px 10px}
-  body[data-tab=mine] #bottombar #actions{display:flex!important;max-height:58vh;overflow:auto}
+  body[data-tab=mine] #bottombar #actions{display:flex!important;max-height:var(--hoja);overflow:auto}
 }
 body.ctl #leftcol,body.ctl #actions{display:flex!important;position:static!important;width:auto!important;height:auto!important}
 body.ctl #leftcol{margin-bottom:10px}
@@ -726,6 +744,30 @@ body.ctl #actions{flex-direction:column;align-items:stretch;gap:12px}body.ctl .r
   body:not(.ctl) #players:has(.pcard[data-p="4"]) .pcard .vp::before{display:none}
   body:not(.ctl) #players:has(.pcard[data-p="4"]) .pbody{padding-right:40px}
 }
+@media (max-width:899px){details.pickList .pgrid{max-height:none}}
+/* teléfonos bajos (p. ej. 360×640): comercio y descartes compactos para que quepan sin scroll */
+@media (max-width:899px) and (max-height:700px){
+  #decision{padding:4px}#decision #dock{padding:8px 10px}
+  #decision #dock h3{font-size:15px}#decision #dock p.sub{margin-bottom:4px;font-size:12.5px}
+  #decision .tabs{margin-bottom:5px}#decision .tabs button{padding:5px}
+  #decision .lbl{margin-top:2px}#decision .rrow{margin:3px 0}
+  #decision .rsel{gap:1px;padding:3px 1px}#decision .rsel .ic,#decision .rsel .rt .ic{width:28px;height:28px}
+  #decision .chips{margin:2px 0;gap:5px}#decision .chip{padding:3px 9px 3px 6px}
+  #decision .sumline{margin-top:4px;padding:5px 8px;font-size:12.5px}
+  #decision #dock .btns{margin-top:6px}
+}
+/* teléfono: los dados de la bandeja no se dibujan encima de los paneles */
+@media (max-width:899px){#diceCanvas{z-index:20}}
+
+/* ---------- estadísticas de tiradas ---------- */
+.dstat{display:flex;gap:3px;align-items:stretch;height:150px;min-width:250px}
+.dcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
+.dbar{flex:1;width:100%;position:relative;background:rgba(127,127,127,.15);border-radius:3px}
+.dbar i{position:absolute;left:0;right:0;bottom:0;background:#b8872a;border-radius:3px}
+.dcol.top .dbar i{background:#e8913a}
+.dbar u{position:absolute;left:-1px;right:-1px;height:2px;background:currentColor}
+.dcol span{font-weight:800}.dcol span.hot{color:#d9453f}
+.dleg{font-size:11.5px;opacity:.75;margin:6px 0}.dread{font-size:13px;line-height:1.45;padding-left:18px;margin:6px 0}
 
 </style>
 </head>
@@ -1372,6 +1414,74 @@ const FORJA_CFG = {"id":"colonos","name":"Isla de Colonos","port":5317,"keys":{"
   };
 })(globalThis.Forja = globalThis.Forja || {});
 
+/* systems\tiles.js */
+/* systems/tiles.js — colocación de losetas en rejilla infinita (genérico: nada de un juego concreto).
+   Loseta (def) = { id, segs:{letra:{t:'C'|'R'|'F'|'M'|…, pen?:n}}, slots:'12 letras' }.
+   12 ranuras en sentido horario: N0 N1 N2 E0 E1 E2 S0 S1 S2 W0 W1 W2 (N izq→der, E arriba→abajo, S der→izq, W abajo→arriba).
+   Segmentos con la misma letra dentro de una loseta están conectados. Tipos 'M' (centro) no aparecen en slots.
+   Coincidencia: ranura j del lado s ↔ ranura 2-j del lado opuesto, mismo tipo. Rotación r (0..3, horaria) desplaza 3·r ranuras.
+   Tipos con borde abierto cuentan en `open`: 'C' y 'R' (ranura central de cada lado); los demás no tienen cierre por bordes.
+   T = Forja.tiles.create(defs, cells?) — cells = estado JSON {"x,y": {id, rot, m?}} (se comparte, no se copia). */
+(function (F) {
+  const tiles = F.tiles = {};
+  const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], key = (x, y) => x + ',' + y;
+  tiles.DX = DX; tiles.DY = DY;
+  tiles.create = function (defs, cells) {
+    const cell = cells || {};
+    let ver = 0, cache = null;
+    const T = { cells: cell, defs };
+    const seg = (id, rot, k) => defs[id].slots[(k - 3 * rot + 120) % 12];
+    const typ = (id, l) => defs[id].segs[l].t;
+    T.slotSeg = seg;
+    T.get = (x, y) => cell[key(x, y)] || null;
+    T.size = () => Object.keys(cell).length;
+    T.neighbors8 = (x, y) => { let n = 0; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) if ((dx || dy) && cell[key(x + dx, y + dy)]) n++; return n; };
+    /** ¿encaja la loseta def en (x,y) con rotación rot? (casilla libre, ≥1 vecina, todos los bordes coinciden) */
+    T.canPlace = (def, x, y, rot) => {
+      const id = typeof def === 'string' ? def : def.id; if (cell[key(x, y)]) return false; let any = false;
+      for (let s = 0; s < 4; s++) {
+        const nb = cell[key(x + DX[s], y + DY[s])]; if (!nb) continue; any = true; const o = (s + 2) % 4;
+        for (let j = 0; j < 3; j++) if (typ(id, seg(id, rot, s * 3 + j)) !== typ(nb.id, seg(nb.id, nb.rot, o * 3 + 2 - j))) return false;
+      }
+      return any || T.size() === 0;
+    };
+    T.anchors = () => { const out = {}; const ks = Object.keys(cell); if (!ks.length) return [{ x: 0, y: 0 }]; ks.forEach(k => { const [x, y] = k.split(',').map(Number); for (let s = 0; s < 4; s++) { const kk = key(x + DX[s], y + DY[s]); if (!cell[kk]) out[kk] = { x: x + DX[s], y: y + DY[s] }; } }); return Object.values(out); };
+    /** todas las colocaciones legales [{x,y,rot}] (rotaciones idénticas de losetas simétricas se deduplican) */
+    T.legalMoves = def => {
+      const id = typeof def === 'string' ? def : def.id, d = defs[id], sigs = [], rots = [];
+      for (let r = 0; r < 4; r++) { const sg = Array.from({ length: 12 }, (_, k) => d.segs[seg(id, r, k)].t + seg(id, r, k)).join(''); if (!sigs.includes(sg)) { sigs.push(sg); rots.push(r); } }
+      const out = []; T.anchors().forEach(a => rots.forEach(r => { if (T.canPlace(id, a.x, a.y, r)) out.push({ x: a.x, y: a.y, rot: r }); })); return out;
+    };
+    T.place = (id, x, y, rot, m) => { if (!T.canPlace(id, x, y, rot)) throw new Error('colocación ilegal ' + id + ' en ' + x + ',' + y + ' rot ' + rot); cell[key(x, y)] = m ? { id, rot, m } : { id, rot }; ver++; return cell[key(x, y)]; };
+    /** rasgos conexos: {id, t, nodes:[{x,y,s}], tiles, open, pens} (id = clave canónica) */
+    T.features = () => {
+      if (cache && cache.ver === ver) return cache.f;
+      const par = {}, find = a => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; }, uni = (a, b) => { a = find(a); b = find(b); if (a !== b) par[b] = a; };
+      const nk = (x, y, l) => x + ',' + y + ',' + l;
+      Object.keys(cell).forEach(k => { const [x, y] = k.split(',').map(Number), c = cell[k]; Object.keys(defs[c.id].segs).forEach(l => { par[nk(x, y, l)] = nk(x, y, l); }); });
+      Object.keys(cell).forEach(k => { const [x, y] = k.split(',').map(Number), c = cell[k];
+        for (let s = 1; s <= 2; s++) { const nb = cell[key(x + DX[s], y + DY[s])]; if (!nb) continue; const o = (s + 2) % 4; for (let j = 0; j < 3; j++) uni(nk(x, y, seg(c.id, c.rot, s * 3 + j)), nk(x + DX[s], y + DY[s], seg(nb.id, nb.rot, o * 3 + 2 - j))); } });
+      const f = {};
+      Object.keys(par).forEach(n => { const r = find(n), [x, y, l] = n.split(','), c = cell[x + ',' + y], sd = defs[c.id].segs[l];
+        const ft = f[r] = f[r] || { id: r, t: sd.t, nodes: [], cells: new Set(), open: 0, pens: 0 }; ft.nodes.push({ x: +x, y: +y, s: l }); ft.cells.add(x + ',' + y); ft.pens += sd.pen || 0; });
+      Object.values(f).forEach(ft => { ft.tiles = ft.cells.size; if (ft.t === 'C' || ft.t === 'R' || ft.t === 'W') ft.nodes.forEach(n => { const c = cell[key(n.x, n.y)]; for (let s = 0; s < 4; s++) if (seg(c.id, c.rot, s * 3 + 1) === n.s && !cell[key(n.x + DX[s], n.y + DY[s])]) ft.open++; }); });
+      cache = { ver, f }; return f;
+    };
+    T.featureAt = (x, y, l) => { const f = T.features(); const k = x + ',' + y + ',' + l; for (const id in f) if (f[id].nodes.some(n => n.x === x && n.y === y && n.s === l)) return f[id]; return null; };
+    /** rasgos de la loseta (x,y): uno por segmento */
+    T.featuresOfTile = (x, y) => { const c = cell[key(x, y)]; if (!c) return []; const seen = new Set(), out = []; Object.keys(defs[c.id].segs).forEach(l => { const f = T.featureAt(x, y, l); if (f && !seen.has(f.id)) { seen.add(f.id); out.push(f); } }); return out; };
+    /** cerrado: C/R sin bordes abiertos; 'M' (centro) con 8 vecinas; los demás nunca */
+    T.closed = f => f.t === 'M' ? T.neighbors8(f.nodes[0].x, f.nodes[0].y) === 8 : (f.t === 'C' || f.t === 'R' || f.t === 'W') ? f.open === 0 : false;
+    /** rasgos de tipo `ctype` (p. ej. 'C') adyacentes a un rasgo (p. ej. campo): ranuras vecinas en el anillo de 12 de cada loseta del rasgo */
+    T.adjacent = (f, ctype) => {
+      const out = new Set();
+      f.nodes.forEach(n => { const c = cell[key(n.x, n.y)]; for (let k = 0; k < 12; k++) if (seg(c.id, c.rot, k) === n.s) [(k + 11) % 12, (k + 1) % 12].forEach(q => { const l = seg(c.id, c.rot, q); if (l !== n.s && typ(c.id, l) === ctype) { const g = T.featureAt(n.x, n.y, l); if (g) out.add(g.id); } }); });
+      return [...out].map(id => T.features()[id]);
+    };
+    return T;
+  };
+})(globalThis.Forja = globalThis.Forja || {});
+
 /* colonos/data.js */
 // Contenido de Isla de Colonos (datos puros, sin lógica). Validado por tests/validate_data.js.
 const DATA = {
@@ -1920,6 +2030,7 @@ async function moveRobber(p) {
 }
 async function doRoll(p) {
   const d1 = RNG.die(6), d2 = RNG.die(6), n = d1 + d2, d3 = G.ck ? RNG.die(6) : 0; G.dice = [d1, d2]; G.rolled = true; G.sub = 'main';
+  (G.rolls || (G.rolls = {}))[n] = (G.rolls[n] || 0) + 1;   // historial para las estadísticas de tiradas
   const ev = G.ck ? CKD.EVENT[d3 - 1] : null; if (G.ck) G.ck.ev = ev;
   log(`${nm(p)} sacó ${n} (${d1} + ${d2})${ev ? ' · evento: ' + (ev === 'ship' ? 'barco bárbaro' : CKD.TRACKS[ev].n) : ''}.`, p);
   await H.roll(d1, d2, p, d3);
@@ -3164,7 +3275,10 @@ const NARROW = () => innerWidth < 900 || document.body.classList.contains('ctl')
 function setTab(t) {
   UI.tab = t; document.body.dataset.tab = t; const bar = $('mtabs'); if (bar) Array.from(bar.children).forEach(b => b.classList.toggle('on', b.dataset.t === t));
   try { renderAll(); } catch (e) { } try { layoutView(); } catch (e) { }
+  if (t === 'log') requestAnimationFrame(logToEnd);
 }
+/* baja #log y el panel que lo contenga (en el mando desplaza la pestaña, no #log) */
+function logToEnd() { for (let e = $('log'); e && e !== document.body; e = e.parentElement) e.scrollTop = e.scrollHeight; }
 function buildTabs() {
   const bar = $('mtabs'); if (!bar) return; bar.innerHTML = ''; bar.classList.remove('hidden');
   (FORJA_CFG.tabs || [['board', 'Tablero'], ['sheet', 'Mi hoja'], ['players', 'Jugadores'], ['log', 'Crónica']]).forEach(([k, l]) => bar.append(h('button', { 'data-t': k, onclick: () => { clickSfx(); setTab(k); } }, l)));
@@ -4159,6 +4273,8 @@ function renderTrackers() {
   if (!G.war) box.append(Forja.ui.tracker({ icon: ICO.sword, title: 'Gran Ejército', text: G.army.holder !== null ? hold(G.army.holder) + ' · ' + G.army.size + ' caballeros (+2 PV)' : '3 caballeros jugados para reclamarlo' }));
   box.querySelectorAll('.trk').forEach((t, k) => { t.classList.toggle('held', k === 0 ? G.longest.holder !== null : G.army.holder !== null); t.title = k === 0 ? INFO_ROAD : INFO_ARMY; });
   ckTrackers(box); warTrackers(box);
+  box.append(h('button', { class: 'btn sm', id: 'btnStats', onclick: () => { clickSfx(); openDiceStats(); } }, '📊 Estadísticas de tiradas'));
+  renderDiceStats();
 }
 function renderHowWin() {
   const G = GG(), el = $('howwin'); if (!G || !el || !UI.inGame) return; el.classList.remove('hidden'); el.innerHTML = '';
@@ -4209,6 +4325,30 @@ function renderActions() {
   box.append(ab);
 }
 
+/* ---------- estadísticas de tiradas: barras = veces que salió cada suma, raya = lo esperado con dos dados ---------- */
+function diceStatsHtml() {
+  const G = GG(), c = (G && G.rolls) || {}, sums = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const tot = sums.reduce((s, n) => s + (c[n] || 0), 0);
+  if (!tot) return '<p>Todavía no hay tiradas registradas.</p>';
+  const got = n => c[n] || 0, exp = n => tot * (6 - Math.abs(7 - n)) / 36, max = Math.max(...sums.map(n => Math.max(got(n), exp(n))));
+  const top = Math.max(...sums.map(got)), best = sums.filter(n => got(n) === top), never = sums.filter(n => !got(n));
+  const by = sums.slice().sort((a, b) => (got(b) - exp(b)) - (got(a) - exp(a))), hot = by[0], cold = by[by.length - 1];
+  const fmt = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
+  return `<div class="dstat">${sums.map(n => `<div class="dcol${best.includes(n) ? ' top' : ''}" title="${n}: ${got(n)} veces (esperado ${fmt(exp(n))})"><b>${got(n)}</b><div class="dbar"><i style="height:${100 * got(n) / max}%"></i><u style="bottom:${100 * exp(n) / max}%"></u></div><span class="${n === 6 || n === 8 ? 'hot' : ''}">${n}</span></div>`).join('')}</div>
+    <p class="dleg">Barra: veces que salió · raya: lo normal para ${tot} tiradas</p>
+    <ul class="dread"><li><b>Lo que más ha salido:</b> ${best.join(' y ')} (${top} ${top === 1 ? 'vez' : 'veces'}, ${Math.round(100 * top / tot)}%).</li>
+    <li><b>Con más suerte de lo normal:</b> el ${hot} (${got(hot)}; se esperaban ${fmt(exp(hot))}).</li>
+    <li><b>Más “frío”:</b> el ${cold} (${got(cold)}; se esperaban ${fmt(exp(cold))}).</li>
+    <li><b>Sietes:</b> ${got(7)} (se esperaban ${fmt(exp(7))}).</li>
+    ${never.length ? `<li><b>Aún no salen:</b> ${never.join(', ')}.</li>` : ''}</ul>
+    ${tot < 20 ? '<p class="dleg">Con pocas tiradas esto cambia mucho: los dados no “deben” ningún número.</p>' : ''}`;
+}
+function renderDiceStats() { const e = $('diceStats'); if (e) e.innerHTML = diceStatsHtml(); }
+function openDiceStats() {
+  const d = document.createElement('div'); d.id = 'diceStats'; d.innerHTML = diceStatsHtml();
+  Forja.ui.drawer({ id: 'stats', title: 'Tiradas de dados', body: [d], right: NARROW() ? 6 : 360, top: NARROW() ? 54 : 70 });
+}
+
 /* ---------- banner, leyenda de ronda y pista ---------- */
 function bannerTexts() {
   const G = GG(), n = nm(G.cur);
@@ -4237,7 +4377,7 @@ function renderBanner() {
 function setHint(txt) { Forja.ui.hint(txt || (UI.pick ? '' : 'Arrastra para girar · rueda para acercar')); }
 
 /* ---------- crónica ---------- */
-function logAppend(e) { const lg = $('log'); if (!lg) return; const d = Forja.ui.logEntry(e, GG(), { fresh: true }); lg.append(d); setTimeout(() => d.classList.remove('new'), 3500); while (lg.children.length > 120) lg.firstChild.remove(); lg.scrollTop = lg.scrollHeight; }
+function logAppend(e) { const lg = $('log'); if (!lg) return; const d = Forja.ui.logEntry(e, GG(), { fresh: true }); lg.append(d); setTimeout(() => d.classList.remove('new'), 3500); while (lg.children.length > 120) lg.firstChild.remove(); logToEnd(); }
 function renderLogFull() { const lg = $('log'); if (!lg) return; lg.innerHTML = ''; const G = GG(); (G && G.log || []).slice(-80).forEach(e => { const d = Forja.ui.logEntry(e, G); lg.append(d); }); lg.scrollTop = lg.scrollHeight; try { syncPieces(false); } catch (e) { } }
 Forja.game.H.log = logAppend;
 
